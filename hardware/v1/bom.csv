@@ -1,0 +1,23 @@
+Designator,Component,Number,Source of Materials,Material type,Changed vs. SASe,Files,Notes
+Lid,Custom,1,3D printed (powder bed),Nylon (solid),modified,Sase_Lid_cor_dim.step / .stl,SASe lid with corrected dimensions
+Fixed End Cap,Custom,1,3D printed (powder bed),Nylon (solid),modified,fixed_endcap_cor_dim.step / .stl,corrected dimensions
+Flanged End Cap,Custom,1,3D printed (powder bed),Nylon (solid),modified,flanged_endcap.step / .stl,corrected dimensions
+Motor Sleeve Left,Custom,1,3D printed (powder bed),Nylon (solid),modified,motorSleeve_left_new.step / .stl,
+Motor Sleeve Right,Custom,1,3D printed (powder bed),Nylon (solid),modified,motorSleeve_right_new.step / .stl,
+Battery Housing,Custom,1,3D printed (powder bed),Nylon (solid),modified,Battery_Housing_redesigned.step / .stl,holds 8x AA holder and electronics
+Battery Lid,Custom,1,3D printed (powder bed),Nylon (solid),modified,new_battery_lid.step / .stl,
+Filter Holder Base,Custom,1,3D printed (powder bed),Nylon (solid),new,Sylphium_fliter_bottom_part.step / .stl,replaces SASe sample cartridge
+Filter Holder Lid,Custom,1,3D printed (powder bed),Nylon (solid),new,NewLid.step / .stl,
+Acrylic Window,Custom,1,Laser cut,Acrylic,TODO,acrylic_window.step,89.9 mm dia x 5 mm; see upstream acrylicWindow.dxf
+Housing Tube,Acrylic tube – size TODO,1,TODO,Acrylic,changed (was PVC pipe),,
+Pumps,"Williamson 100-series peristaltic pump head",2,Williamson,Other,same,,
+Sample Motors,"Pololu 25D metal gearmotor 34:1 with 48 CPR encoder",2,Pololu,Other,changed (SASe: 34:1 + 99:1),,two sampling pumps for two parallel samples; no preservative pump
+Motor shaft X-Rings,AS568-007 X-ring,2,OringStore,Nitrile,same,,
+On/off switch,M10 rotary on/off switch (Blu-Sub),1,TODO,Aluminium,new,,
+Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,CERN-OHL-P-2.0
+Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new,,
+Motor driver,Hailege DRV8871 motor driver board,2,TODO,Other,new (replaces MOSFETs),,one per pump
+Battery holder,8x AA battery holder,1,TODO,Other,same,,
+Batteries,AA rechargeable NiMH,8,TODO,Other,same,,
+Filter,Sylphium filter – type TODO,1,Sylphium,Other,changed (was Sterivex),,
+TODO,"Screws, nuts, inserts, magnets, tubing, connectors",,,,,,compare with upstream/sase-v3c/docs/bom.csv
