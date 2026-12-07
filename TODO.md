@@ -27,4 +27,4 @@ Open work before the repository is published. Tick items off as they are done.
 - [ ] Firmware: where is the code for the OSBK version? Add to `firmware/` or link
 - [ ] Field/lab test results (depth, volume accuracy, deployments)
 - [ ] Project name, authors, contact; fill `CITATION.cff`
-- [ ] Replace `LICENSE` placeholder with full CC BY-SA 4.0 text
+- [x] Replace `LICENSE` placeholder with full CC BY-SA 4.0 text
