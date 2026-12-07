@@ -1,0 +1,10 @@
+.DS_Store
+__MACOSX/
+._*
+Thumbs.db
+*.bak
+*.tmp
+~$*
+# CAD autosave / lock files (adjust to your CAD tool)
+*.FCBak
+*.f3d.lock

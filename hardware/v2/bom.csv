@@ -1,0 +1,20 @@
+Designator,Component,Number,Source of Materials,Material type,Changed vs. V1,Files,Notes
+Pump End Cap,Custom,1,"Machined from Blue Robotics blank end cap WTE3-M-END-CAP-R1",Aluminium,new,EndCap_Pump.step / .stl,"95 x 89 x 6 mm; carries pump head, motor and switch"
+Motor Sleeve,Custom,1,3D printed (powder bed),Nylon (solid),new,Motor_sleeve_BR.step / .stl,
+Rail,Custom,2,3D printed (powder bed),Nylon (solid),new,RAILS_individual_115.step / .stl,115 mm
+Round Tray,Custom,2,3D printed (powder bed),Nylon (solid),new,Tray_individual_3_Corner.step / .stl,
+Electronics Tray,Custom,1,3D printed (powder bed),Nylon (solid),new,Tray_rect_individual_OSBK.step / .stl,carries OSBK boards
+Battery Holder Bar,Custom,3,3D printed (powder bed),Nylon (solid),new,Batteriehalturung.step / .stl,
+Acrylic Tube,"Blue Robotics acrylic tube, 3"" series, 240 mm (BR-102649-240)",1,Blue Robotics,Acrylic,new,,
+O-Ring Flange,"Blue Robotics O-ring flange, 3"" series (BR-100416)",2,Blue Robotics,Aluminium?,new,,
+Blank End Cap,"Blue Robotics end cap, 3"" series (WTE3-M-END-CAP-R1)",2,Blue Robotics,Aluminium,new,,one closes the tube; one is the stock for the Pump End Cap
+Pump,"Williamson 100-series peristaltic pump head",1,Williamson,Other,one instead of two,,
+Motor,"Pololu 25D metal gearmotor 34:1 with encoder",1,Pololu,Other,one instead of two,,
+Motor shaft X-Ring,AS568-007 X-ring,1,TODO,Nitrile,same,,
+On/off switch,M10 rotary on/off switch (Blu-Sub),1,TODO,Aluminium,same,,
+Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,CERN-OHL-P-2.0
+Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
+Motor driver,Hailege DRV8871 motor driver board,1,TODO,Other,one instead of two,,
+Battery pack,12-cell pack – chemistry/voltage TODO,1,TODO,Other,new (was 8x AA),,
+Filter,TODO – filter mount not designed yet,,,,,,
+TODO,"Screws, penetrators/vent plug, tubing, connectors",,,,,,

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this design, please cite it as below, and also cite the original SASe paper."
+title: "<PROJECT NAME>: an eDNA sampler based on SASe"
+type: software
+authors:
+  - family-names: "<Family name>"
+    given-names: "<Given name>"
+    affiliation: "<Institution>"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/<user>/<repo>"
+version: "2.0"
+date-released: "<YYYY-MM-DD>"
+references:
+  - type: article
+    title: "Subsurface automated samplers for eDNA (SASe) for biological monitoring and research"
+    authors:
+      - family-names: Formel
+        given-names: Nathan
+      - family-names: Enochs
+        given-names: Ian C.
+      - family-names: Sinigalliano
+        given-names: Christopher
+      - family-names: Anderson
+        given-names: Sean R.
+      - family-names: Thompson
+        given-names: Luke R.
+    journal: "HardwareX"
+    year: 2021
+    doi: "10.1016/j.ohx.2021.e00239"
