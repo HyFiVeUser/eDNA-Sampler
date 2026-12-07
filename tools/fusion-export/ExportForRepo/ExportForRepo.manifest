@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "eDNA-Sampler project",
+  "description": {
+    "": "Exports every component of the open design as STEP and STL into the GitHub repository layout (cad/step, print/stl) and writes a parts list."
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

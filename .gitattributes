@@ -1,0 +1,17 @@
+# Text files: normalize line endings
+*.md   text
+*.csv  text
+*.ino  text
+*.cff  text
+# Binary CAD/mesh files: never diff or merge as text
+*.stl  binary
+*.step binary
+*.stp  binary
+*.dxf  binary
+*.gbr  binary
+*.pdf  binary
+*.docx binary
+# Optional Git LFS (only enable if single files exceed ~50 MB or the repo grows past ~1 GB):
+# *.f3d    filter=lfs diff=lfs merge=lfs -text
+# *.SLDPRT filter=lfs diff=lfs merge=lfs -text
+# *.SLDASM filter=lfs diff=lfs merge=lfs -text
