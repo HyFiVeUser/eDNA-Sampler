@@ -1,0 +1,40 @@
+# Attribution / Notice
+
+This repository contains work derived from:
+
+**SASe – Subsurface Automated Samplers for eDNA**
+Nathan Formel, Ian C. Enochs, Christopher Sinigalliano, Sean R. Anderson, Luke R. Thompson.
+"Subsurface automated samplers for eDNA (SASe) for biological monitoring and research."
+*HardwareX* (2021). doi:10.1016/j.ohx.2021.e00239
+
+Design files: Nathan Formel, "SASe", Mendeley Data, Version 2 (10 Sep 2021),
+doi:10.17632/y3dgh36zt9.2. License: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+
+## What was taken from SASe
+
+- `upstream/sase-v3c/` – an unmodified copy of the original files (firmware SASeV3c, STL, DXF, Gerber/drill files,
+  bill of materials, build and operation instructions). Only macOS metadata files (`__MACOSX`, `.DS_Store`) were removed
+  and the files were unzipped; `docs/bom.csv` is a CSV conversion of `BillofMaterials.docx`.
+- `hardware/v1/`, `hardware/v2/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
+  `CHANGELOG.md` and `docs/comparison.md`. <TODO: name which parts are new designs and which are edits of SASe parts.>
+
+## Vendor models
+
+The assembly files `hardware/*/cad/step/Assembly_*.step` and the Fusion 360 archives contain 3D models of purchased parts
+(Blue Robotics, Pololu, Williamson, M10 switch) for reference only. They remain the property of their manufacturers and are
+not covered by this repository's license.
+
+## Note on licenses
+
+The Mendeley Data record states CC BY 4.0. The specifications table of the HardwareX article names
+"Creative Commons Attribution-ShareAlike". To respect both statements, the derived work in this repository is
+released under CC BY-SA 4.0 (which satisfies CC BY 4.0 and is itself a ShareAlike license).
+
+The original authors are not affiliated with and do not endorse this project.
+
+## Other open-source components used (not modified, referenced only)
+
+- **OSBK – Open Source Building Kit** (modules m2 and i2), Alfred-Wegener-Institut / Helmholtz Innovation Platform SOOP,
+  https://gitlab.awi.de/osbk – hardware licensed CERN-OHL-P-2.0 (OSHWA certified, e.g. DE000168, DE000170).
+  Used as the electronics of Version 2; design files are not copied into this repository.

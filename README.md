@@ -1,1 +1,83 @@
-# eDNA-Sampler
+# <PROJECT NAME> – an eDNA sampler based on SASe
+
+> **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
+
+<One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
+*Example (ASSUMPTION):* A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sterivex filter and preserves the eDNA in situ, derived from the open-source SASe sampler.
+
+![Photo or render of version 2](docs/images/hero.jpg) <!-- TODO -->
+
+## Which version should I use?
+
+| | Use it if … | Status |
+|---|---|---|
+| **[Version 2](hardware/v2/)** – Blue Robotics enclosure, OSBK electronics | <you want the current recommended design> | <recommended / field-tested?> |
+| **[Version 1](hardware/v1/)** – adapted SASe | <you want to stay close to the original SASe> | <superseded / prototype?> |
+| **[Original SASe V3c](upstream/sase-v3c/)** | you want the unmodified upstream design for comparison | upstream, unchanged |
+
+A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)**. The history of changes is in **[CHANGELOG.md](CHANGELOG.md)**.
+
+## What is different from SASe?
+
+**Why two versions?** Version 1 stays close to SASe with 3D-printed end caps and lid. In our builds these printed, glued housing parts leaked and were the main source of uncertainty, so Version 2 moved to an off-the-shelf Blue Robotics enclosure. The printed housing could in principle be made watertight with a revised design (e.g. sealing surfaces, O-ring grooves, print process); see [TODO.md](TODO.md) if you want to take this on.
+
+<3–6 bullet points, the most important changes only, each with one line on *why*.>
+
+- **TODO:** e.g. "Housing redesigned for FDM printing instead of SLA resin, because …"
+- **TODO:** e.g. "Different microcontroller / pump / filter holder …"
+
+## Quick start
+
+1. Pick a version (table above) and open its folder, e.g. [`hardware/v2/`](hardware/v2/).
+2. Order the parts from the version's `bom.csv`.
+3. Print / cut the parts:
+   - 3D prints: `print/stl/` (print settings in the version's README)
+   - Laser-cut parts: `laser/dxf/`
+   - Editable CAD: `cad/step/` (neutral STEP), native files in `cad/native/`
+4. Build following `hardware/<version>/README.md` (and, where unchanged, the original [build instructions](upstream/sase-v3c/docs/BuildInstructions.pdf)).
+5. Flash the firmware from [`firmware/`](firmware/) and follow the original [operation instructions](upstream/sase-v3c/docs/OperationInstructions.pdf) unless stated otherwise.
+
+## Repository layout
+
+```
+├── README.md            ← you are here
+├── LICENSE              ← CC BY-SA 4.0 (see "License")
+├── NOTICE.md            ← attribution to the original SASe authors
+├── CITATION.cff         ← how to cite this work (and SASe)
+├── CHANGELOG.md         ← what changed, version by version
+├── TODO.md              ← open work
+├── docs/
+│   ├── comparison.md    ← SASe vs. V1 vs. V2, side by side
+│   └── images/
+├── hardware/
+│   ├── v1/              ← same layout as v2
+│   └── v2/
+│       ├── README.md    ← build notes for this version
+│       ├── bom.csv      ← bill of materials
+│       ├── cad/native/  ← source files (<CAD tool>)
+│       ├── cad/step/    ← neutral exchange format, open in any CAD tool
+│       ├── print/stl/   ← ready-to-print meshes
+│       ├── laser/dxf/   ← 2D cut files
+│       ├── electronics/ ← PCB/Gerber/wiring, if changed
+│       └── images/
+├── firmware/            ← microcontroller code (if changed)
+└── upstream/sase-v3c/   ← unmodified original SASe files, for reference
+```
+
+## Credits and origin
+
+This project is a derivative of **SASe – Subsurface Automated Samplers for eDNA** by Nathan Formel, Ian C. Enochs, Christopher Sinigalliano, Sean R. Anderson and Luke R. Thompson (NOAA AOML), published in *HardwareX* (2021), doi:[10.1016/j.ohx.2021.e00239](https://doi.org/10.1016/j.ohx.2021.e00239). Original design files: Mendeley Data, doi:[10.17632/y3dgh36zt9.2](https://doi.org/10.17632/y3dgh36zt9.2), licensed CC BY 4.0. Details in [NOTICE.md](NOTICE.md).
+
+The original authors are not affiliated with and do not endorse this project.
+
+## License
+
+All hardware designs, documentation and code in this repository are released under **[CC BY-SA 4.0](LICENSE)** unless a file says otherwise. Files in `upstream/` remain under their original CC BY 4.0 license.
+
+## Citation
+
+If you use this design, please cite both this repository (see [CITATION.cff](CITATION.cff)) and the original SASe paper.
+
+## Contact
+
+<Name, institution, e-mail or "open an issue">
