@@ -1,11 +1,11 @@
-# SASe V3c vs. Version 1 vs. Version 2
+# SASe V3c vs. SASe V2 vs. Blue Robotics
 
-> **Draft.** The "SASe V3c" column is filled from the original files and paper. V1/V2 columns: **TODO**.
-> Mark a cell "= SASe" or "= V1" when unchanged, so the differences stand out.
+> **Draft.** The "SASe V3c" column is filled from the original files and paper. SASe V2/Blue Robotics columns: **TODO**.
+> Mark a cell "= SASe" or "= SASe V2" when unchanged, so the differences stand out.
 
 ## At a glance
 
-| Feature | SASe V3c (original) | Version 1 | Version 2 |
+| Feature | SASe V3c (original) | SASe V2 | Blue Robotics |
 |---|---|---|---|
 | Purpose / use case | Autonomous subsurface eDNA sampling, programmable volume and timing | TODO | TODO |
 | Housing | 3" ID Schedule 40 PVC pipe (4.25" long), 3D-printed end caps, acrylic window, O-ring sealed lid | SASe end caps and lid redrawn with corrected dimensions, clear acrylic tube (ASSUMPTION) | Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) + custom pump end cap |
@@ -28,7 +28,7 @@
 
 ## Part-by-part
 
-| Part (SASe name) | SASe file | V1 | V2 | Why changed |
+| Part (SASe name) | SASe file | SASe V2 | Blue Robotics | Why changed |
 |---|---|---|---|---|
 | Fixed end cap | `saseFixedEndCap.stl` | `sase_end_cap_fixed` | Blue Robotics blank end cap (purchased) | off-the-shelf enclosure |
 | Flanged end cap | `saseFlangedEndcap.stl` | `sase_end_cap_flanged` | Blue Robotics O-ring flange (purchased) | off-the-shelf enclosure |
@@ -44,7 +44,7 @@
 
 ## Field / lab results
 
-| Test | SASe (paper) | V1 | V2 |
+| Test | SASe (paper) | SASe V2 | Blue Robotics |
 |---|---|---|---|
 | TODO e.g. leak test depth | | | |
 | TODO e.g. volume accuracy | | | |
