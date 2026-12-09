@@ -5,21 +5,23 @@
 <One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
 *Example (ASSUMPTION):* A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sterivex filter and preserves the eDNA in situ, derived from the open-source SASe sampler.
 
-![Version 2 assembly](hardware/v2/images/br_assembly.png)
+![Blue Robotics assembly](hardware/bluerobotics/images/br_assembly.png)
 
 ## Which version should I use?
 
 | | Use it if … | Status |
 |---|---|---|
-| **[Version 2](hardware/v2/)** – Blue Robotics enclosure, OSBK electronics | <you want the current recommended design> | <recommended / field-tested?> |
-| **[Version 1](hardware/v1/)** – adapted SASe | <you want to stay close to the original SASe> | <superseded / prototype?> |
+| **[Blue Robotics version](hardware/bluerobotics/)** – Blue Robotics enclosure, OSBK electronics | <you want the current recommended design> | <recommended / field-tested?> |
+| **[SASe V2](hardware/sase-v2/)** – adapted SASe | <you want to stay close to the original SASe> | <superseded / prototype?> |
 | **[Original SASe V3c](upstream/sase-v3c/)** | you want the unmodified upstream design for comparison | upstream, unchanged |
 
 A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)**. The history of changes is in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ## What is different from SASe?
 
-**Why two versions?** Version 1 stays close to SASe with 3D-printed end caps and lid. In our builds these printed, glued housing parts leaked and were the main source of uncertainty, so Version 2 moved to an off-the-shelf Blue Robotics enclosure. The printed housing could in principle be made watertight with a revised design (e.g. sealing surfaces, O-ring grooves, print process); see [TODO.md](TODO.md) if you want to take this on.
+**Naming.** *SASe V2* is our further development of the original SASe (whose latest published version is V3c). It is **not** an earlier version of the original. The *Blue Robotics version* was built after SASe V2.
+
+**Why two versions?** SASe V2 stays close to SASe with 3D-printed end caps and lid. In our builds these printed, glued housing parts leaked and were the main source of uncertainty, so the Blue Robotics version moved to an off-the-shelf Blue Robotics enclosure. The printed housing could in principle be made watertight with a revised design (e.g. sealing surfaces, O-ring grooves, print process); see [TODO.md](TODO.md) if you want to take this on.
 
 <3–6 bullet points, the most important changes only, each with one line on *why*.>
 
@@ -28,7 +30,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 
 ## Quick start
 
-1. Pick a version (table above) and open its folder, e.g. [`hardware/v2/`](hardware/v2/).
+1. Pick a version (table above) and open its folder, e.g. [`hardware/bluerobotics/`](hardware/bluerobotics/).
 2. Order the parts from the version's `bom.csv`.
 3. Print / cut the parts:
    - 3D prints: `print/stl/` (print settings in the version's README)
@@ -47,11 +49,11 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ├── CHANGELOG.md         ← what changed, version by version
 ├── TODO.md              ← open work
 ├── docs/
-│   ├── comparison.md    ← SASe vs. V1 vs. V2, side by side
+│   ├── comparison.md    ← SASe vs. SASe V2 vs. Blue Robotics, side by side
 │   └── images/
 ├── hardware/
-│   ├── v1/              ← same layout as v2
-│   └── v2/
+│   ├── sase-v2/         ← SASe V2, same layout as bluerobotics/
+│   └── bluerobotics/
 │       ├── README.md    ← build notes for this version
 │       ├── bom.csv      ← bill of materials
 │       ├── cad/native/  ← source files (<CAD tool>)

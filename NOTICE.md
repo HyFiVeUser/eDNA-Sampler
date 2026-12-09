@@ -16,7 +16,7 @@ https://creativecommons.org/licenses/by/4.0/
 - `upstream/sase-v3c/` – an unmodified copy of the original files (firmware SASeV3c, STL, DXF, Gerber/drill files,
   bill of materials, build and operation instructions). Only macOS metadata files (`__MACOSX`, `.DS_Store`) were removed
   and the files were unzipped; `docs/bom.csv` is a CSV conversion of `BillofMaterials.docx`.
-- `hardware/v1/`, `hardware/v2/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
+- `hardware/sase-v2/`, `hardware/bluerobotics/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
   `CHANGELOG.md` and `docs/comparison.md`. <TODO: name which parts are new designs and which are edits of SASe parts.>
 
 ## Vendor models
@@ -37,4 +37,4 @@ The original authors are not affiliated with and do not endorse this project.
 
 - **OSBK – Open Source Building Kit** (modules m2 and i2), Alfred-Wegener-Institut / Helmholtz Innovation Platform SOOP,
   https://gitlab.awi.de/osbk – hardware licensed CERN-OHL-P-2.0 (OSHWA certified, e.g. DE000168, DE000170).
-  Used as the electronics of Version 2; design files are not copied into this repository.
+  Used as the electronics of SASe V2 and the Blue Robotics version; design files are not copied into this repository.
