@@ -19,7 +19,7 @@ Open work before the repository is published. Tick items off as they are done.
 - [x] Print settings (nylon, powder bed, solid)
 - [x] V2: `EndCap_Pump` = aluminium, machined from Blue Robotics blank end cap
 - [x] V1: two 34:1 motors
-- [ ] V2: machining drawing for `EndCap_Pump` (PDF from Fusion) – helpful for workshops
+- [x] V2: machining drawing for `EndCap_Pump` (rev. 2)
 - [ ] Fill remaining TODO rows in both `bom.csv` (screws, tubing, connectors, sources, prices)
 - [ ] `docs/comparison.md`: fill remaining TODO cells
 - [ ] V2: document the manual preservation procedure (product, volume, timing)
