@@ -11,6 +11,10 @@
 
 ## Parts
 
+![Parts overview](images/br_parts_overview.png)
+
+Single part images: [`images/parts/`](images/parts/)
+
 ### Custom parts (designed in this project)
 
 Whole assembly: [`cad/step/br_assembly.step`](cad/step/br_assembly.step) (includes the vendor models for reference).
