@@ -17,7 +17,7 @@ Whole assembly: [`cad/step/Assembly_V2.step`](cad/step/Assembly_V2.step) (includ
 
 | Part | STEP | STL | Qty | Size (mm) | Replaces SASe part | Notes |
 |---|---|---|---|---|---|---|
-| Pump end cap | [EndCap_Pump.step](cad/step/EndCap_Pump.step) | [EndCap_Pump.stl](print/stl/EndCap_Pump.stl) | 1 | 95 × 89 × 6 | Lid | carries pump head, motor and switch. **Aluminium, machined from a Blue Robotics blank end cap `WTE3-M-END-CAP-R1`** (bought as stock) |
+| Pump end cap | [EndCap_Pump.step](cad/step/EndCap_Pump.step) | [EndCap_Pump.stl](print/stl/EndCap_Pump.stl) | 1 | 95 × 89 × 6 | Lid | carries pump head, motor and switch. **Aluminium, machined from a Blue Robotics blank end cap `WTE3-M-END-CAP-R1`** (bought as stock). Machining drawing: [drawings/EndCap_Pump_drawing_rev2.pdf](drawings/EndCap_Pump_drawing_rev2.pdf) |
 | Motor sleeve | [Motor_sleeve_BR.step](cad/step/Motor_sleeve_BR.step) | [Motor_sleeve_BR.stl](print/stl/Motor_sleeve_BR.stl) | 1 | 35 × 34 × 15 | Motor sleeve left/right | |
 | Rail | [RAILS_individual_115.step](cad/step/RAILS_individual_115.step) | [RAILS_individual_115.stl](print/stl/RAILS_individual_115.stl) | 2 | 15 × 6 × 116 | – (new) | 115 mm |
 | Round tray | [Tray_individual_3_Corner.step](cad/step/Tray_individual_3_Corner.step) | [Tray_individual_3_Corner.stl](print/stl/Tray_individual_3_Corner.stl) | 2 | 69 × 74 × 6 | – (new) | |
