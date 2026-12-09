@@ -5,7 +5,7 @@
 <One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
 *Example (ASSUMPTION):* A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sterivex filter and preserves the eDNA in situ, derived from the open-source SASe sampler.
 
-![Photo or render of version 2](docs/images/hero.jpg) <!-- TODO -->
+![Version 2 assembly](hardware/v2/images/br_assembly.png)
 
 ## Which version should I use?
 

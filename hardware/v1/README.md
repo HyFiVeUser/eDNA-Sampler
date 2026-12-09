@@ -1,9 +1,9 @@
 # Version 1 – adapted SASe
 
-> **Draft.** Part list derived from the Fusion 360 assembly `cad/native/Assembly_SASe_V1.f3z` (assembly version 11).
+> **Draft.** Part list derived from the Fusion 360 assembly `cad/native/sase_assembly.f3z` (assembly version 11).
 > Items marked **ASSUMPTION** or **TODO** need confirmation.
 
-![V1 assembly](images/assembly.png)
+![V1 assembly](images/sase_assembly.png)
 
 **Status:** first build; superseded by [Version 2](../v2/)
 
@@ -17,20 +17,20 @@
 
 ### Custom parts
 
-Whole assembly: [`cad/step/Assembly_V1.step`](cad/step/Assembly_V1.step).
+Whole assembly: [`cad/step/sase_assembly.step`](cad/step/sase_assembly.step).
 
 | Part | STEP | STL | Qty | Size (mm) | Replaces SASe part | Notes |
 |---|---|---|---|---|---|---|
-| Lid | [Sase_Lid_cor_dim.step](cad/step/Sase_Lid_cor_dim.step) | [.stl](print/stl/Sase_Lid_cor_dim.stl) | 1 | 102 × 100 × 16 | Lid | corrected dimensions |
-| Fixed end cap | [fixed_endcap_cor_dim.step](cad/step/fixed_endcap_cor_dim.step) | [.stl](print/stl/fixed_endcap_cor_dim.stl) | 1 | 102 × 99 × 25 | Fixed end cap | corrected dimensions |
-| Flanged end cap | [flanged_endcap.step](cad/step/flanged_endcap.step) | [.stl](print/stl/flanged_endcap.stl) | 1 | 102 × 100 × 20 | Flanged end cap | corrected dimensions |
-| Motor sleeve left | [motorSleeve_left_new.step](cad/step/motorSleeve_left_new.step) | [.stl](print/stl/motorSleeve_left_new.stl) | 1 | 35 × 31 × 16 | Motor sleeve left | |
-| Motor sleeve right | [motorSleeve_right_new.step](cad/step/motorSleeve_right_new.step) | [.stl](print/stl/motorSleeve_right_new.stl) | 1 | 35 × 31 × 16 | Motor sleeve right | |
-| Battery housing | [Battery_Housing_redesigned.step](cad/step/Battery_Housing_redesigned.step) | [.stl](print/stl/Battery_Housing_redesigned.stl) | 1 | 31 × 72 × 138 | Battery + circuit housing | holds the 8× AA holder and the electronics |
-| Battery lid | [new_battery_lid.step](cad/step/new_battery_lid.step) | [.stl](print/stl/new_battery_lid.stl) | 1 | 7 × 39 × 81 | Battery cover | |
-| Filter holder base | [Sylphium_fliter_bottom_part.step](cad/step/Sylphium_fliter_bottom_part.step) | [.stl](print/stl/Sylphium_fliter_bottom_part.stl) | 1 | 70 × 185 × 17 | Sample cartridge | for a Sylphium filter |
-| Filter holder lid | [NewLid.step](cad/step/NewLid.step) | [.stl](print/stl/NewLid.stl) | 1 | 70 × 116 × 5 | Sample cartridge cover | |
-| Acrylic window | [acrylic_window.step](cad/step/acrylic_window.step) | – | 1 | Ø 90 × 5 | Acrylic window | laser cut; see SASe [`acrylicWindow.dxf`](../../upstream/sase-v3c/laser/dxf/acrylicWindow.dxf) |
+| Lid | [sase_lid.step](cad/step/sase_lid.step) | [.stl](print/stl/sase_lid.stl) | 1 | 102 × 100 × 16 | Lid | corrected dimensions |
+| Fixed end cap | [sase_end_cap_fixed.step](cad/step/sase_end_cap_fixed.step) | [.stl](print/stl/sase_end_cap_fixed.stl) | 1 | 102 × 99 × 25 | Fixed end cap | corrected dimensions |
+| Flanged end cap | [sase_end_cap_flanged.step](cad/step/sase_end_cap_flanged.step) | [.stl](print/stl/sase_end_cap_flanged.stl) | 1 | 102 × 100 × 20 | Flanged end cap | corrected dimensions |
+| Motor sleeve left | [sase_motor_sleeve_left.step](cad/step/sase_motor_sleeve_left.step) | [.stl](print/stl/sase_motor_sleeve_left.stl) | 1 | 35 × 31 × 16 | Motor sleeve left | |
+| Motor sleeve right | [sase_motor_sleeve_right.step](cad/step/sase_motor_sleeve_right.step) | [.stl](print/stl/sase_motor_sleeve_right.stl) | 1 | 35 × 31 × 16 | Motor sleeve right | |
+| Chassis | [sase_chassis.step](cad/step/sase_chassis.step) | [.stl](print/stl/sase_chassis.stl) | 1 | 31 × 72 × 138 | Battery + circuit housing | inner frame: holds the 8× AA holder, electronics and filter holder |
+| Battery cover | [sase_cover_battery.step](cad/step/sase_cover_battery.step) | [.stl](print/stl/sase_cover_battery.stl) | 1 | 7 × 39 × 81 | Battery cover | |
+| Filter holder base | [sase_filter_holder_base.step](cad/step/sase_filter_holder_base.step) | [.stl](print/stl/sase_filter_holder_base.stl) | 1 | 70 × 185 × 17 | Sample cartridge | for a Sylphium filter |
+| Filter holder lid | [sase_filter_holder_lid.step](cad/step/sase_filter_holder_lid.step) | [.stl](print/stl/sase_filter_holder_lid.stl) | 1 | 70 × 116 × 5 | Sample cartridge cover | |
+| Acrylic window | [sase_acrylic_window.step](cad/step/sase_acrylic_window.step) | – | 1 | Ø 90 × 5 | Acrylic window | laser cut; see SASe [`acrylicWindow.dxf`](../../upstream/sase-v3c/laser/dxf/acrylicWindow.dxf) |
 
 Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
 
