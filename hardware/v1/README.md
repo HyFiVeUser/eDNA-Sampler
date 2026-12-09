@@ -15,6 +15,10 @@
 
 ## Parts
 
+![Parts overview](images/sase_parts_overview.png)
+
+Single part images: [`images/parts/`](images/parts/)
+
 ### Custom parts
 
 Whole assembly: [`cad/step/sase_assembly.step`](cad/step/sase_assembly.step).
