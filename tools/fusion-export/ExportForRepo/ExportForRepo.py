@@ -33,6 +33,11 @@ SKIP_PREFIXES = [
     'battery_pack',
     'X_ring',
     'acrylic_tube',
+    'BlueRobotics_',       # Blue Robotics parts after renaming in Fusion
+    '52384-',              # Williamson pump head sub-parts
+    '52417-',
+    '1.6mm tube',          # pump head tubing
+    'micro 4',             # pump head part
 ]
 
 # File names used in the repository (Fusion component name -> file name).

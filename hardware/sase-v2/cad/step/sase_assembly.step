@@ -9,8 +9,8 @@ FILE_DESCRIPTION(
 /* implementation_level */ '2;1');
 
 FILE_NAME(
-/* name */ 'Assembly.step',
-/* time_stamp */ '2026-12-07T21:20:25+01:00',
+/* name */ 'sase_Assembly.step',
+/* time_stamp */ '2026-12-09T18:13:48+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -364,28 +364,27 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #84883,#84890,'micro 4:2');
 #137=NEXT_ASSEMBLY_USAGE_OCCURRENCE('acrylic_window:1',
 'acrylic_window:1','acrylic_window:1',#84867,#84868,'acrylic_window:1');
-#138=NEXT_ASSEMBLY_USAGE_OCCURRENCE('fixed_endcap_cor_dim:1',
-'fixed_endcap_cor_dim:1','fixed_endcap_cor_dim:1',#84867,#84869,
-'fixed_endcap_cor_dim:1');
+#138=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_end_cap_fixed:1',
+'sase_end_cap_fixed:1','sase_end_cap_fixed:1',#84867,#84869,
+'sase_end_cap_fixed:1');
 #139=NEXT_ASSEMBLY_USAGE_OCCURRENCE('acrylic_tube:1','acrylic_tube:1',
 'acrylic_tube:1',#84867,#84870,'acrylic_tube:1');
-#140=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Konfiguration 1:1',
-'Konfiguration 1:1','Konfiguration 1:1',#84867,#84871,
-'Konfiguration 1:1');
-#141=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Sylphium_fliter_bottom_part:1',
-'Sylphium_fliter_bottom_part:1','Sylphium_fliter_bottom_part:1',#84867,
-#84872,'Sylphium_fliter_bottom_part:1');
-#142=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Sase_Lid_cor_dim:1',
-'Sase_Lid_cor_dim:1','Sase_Lid_cor_dim:1',#84867,#84873,
-'Sase_Lid_cor_dim:1');
-#143=NEXT_ASSEMBLY_USAGE_OCCURRENCE('NewLid:1','NewLid:1','NewLid:1',#84867,
-#84874,'NewLid:1');
-#144=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Battery_Housing_redesigned:1',
-'Battery_Housing_redesigned:1','Battery_Housing_redesigned:1',#84867,#84875,
-'Battery_Housing_redesigned:1');
-#145=NEXT_ASSEMBLY_USAGE_OCCURRENCE('new_battery_lid:1',
-'new_battery_lid:1','new_battery_lid:1',#84867,#84876,
-'new_battery_lid:1');
+#140=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_end_cap_flanged:1',
+'sase_end_cap_flanged:1','sase_end_cap_flanged:1',#84867,#84871,
+'sase_end_cap_flanged:1');
+#141=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_filter_holder_base:1',
+'sase_filter_holder_base:1','sase_filter_holder_base:1',#84867,#84872,
+'sase_filter_holder_base:1');
+#142=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_lid:1','sase_lid:1',
+'sase_lid:1',#84867,#84873,'sase_lid:1');
+#143=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_filter_holder_lid:1',
+'sase_filter_holder_lid:1','sase_filter_holder_lid:1',#84867,#84874,
+'sase_filter_holder_lid:1');
+#144=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_chassis:1','sase_chassis:1',
+'sase_chassis:1',#84867,#84875,'sase_chassis:1');
+#145=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_cover_battery:1',
+'sase_cover_battery:1','sase_cover_battery:1',#84867,#84876,
+'sase_cover_battery:1');
 #146=NEXT_ASSEMBLY_USAGE_OCCURRENCE('X_ring_compressed:1',
 'X_ring_compressed:1','X_ring_compressed:1',#84867,#84877,
 'X_ring_compressed:1');
@@ -398,12 +397,12 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #149=NEXT_ASSEMBLY_USAGE_OCCURRENCE('25d-metal-gearmotor-34-47:2',
 '25d-metal-gearmotor-34-47:2','25d-metal-gearmotor-34-47:2',#84867,#84878,
 '25d-metal-gearmotor-34-47:2');
-#150=NEXT_ASSEMBLY_USAGE_OCCURRENCE('motorSleeve_right_new:1',
-'motorSleeve_right_new:1','motorSleeve_right_new:1',#84867,#84879,
-'motorSleeve_right_new:1');
-#151=NEXT_ASSEMBLY_USAGE_OCCURRENCE('motorSleeve_left_new:1',
-'motorSleeve_left_new:1','motorSleeve_left_new:1',#84867,#84880,
-'motorSleeve_left_new:1');
+#150=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_motor_sleeve_right:1',
+'sase_motor_sleeve_right:1','sase_motor_sleeve_right:1',#84867,#84879,
+'sase_motor_sleeve_right:1');
+#151=NEXT_ASSEMBLY_USAGE_OCCURRENCE('sase_motor_sleeve_left:1',
+'sase_motor_sleeve_left:1','sase_motor_sleeve_left:1',#84867,#84880,
+'sase_motor_sleeve_left:1');
 #152=NEXT_ASSEMBLY_USAGE_OCCURRENCE('100_series_pump_head_only:1',
 '100_series_pump_head_only:1','100_series_pump_head_only:1',#84867,#84881,
 '100_series_pump_head_only:1');
@@ -94298,32 +94297,33 @@ SOLID_ANGLE_UNIT()
 #84864=SHAPE_REPRESENTATION('',(#36899),#84748);
 #84865=SHAPE_REPRESENTATION('',(#36946),#84749);
 #84866=PRODUCT_DEFINITION_CONTEXT('part definition',#84943,'design');
-#84867=PRODUCT_DEFINITION('2026-07-15-09-44-29-405','Assembly',#84892,#84866);
+#84867=PRODUCT_DEFINITION('2026-07-15-09-44-29-405','sase_Assembly',#84892,
+#84866);
 #84868=PRODUCT_DEFINITION('2026-07-15-09-43-10-196','acrylic_window',#84893,
 #84866);
 #84869=PRODUCT_DEFINITION('2026-06-18-13-26-50-425',
-'fixed_endcap_cor_dim',#84894,#84866);
+'sase_end_cap_fixed',#84894,#84866);
 #84870=PRODUCT_DEFINITION('2026-07-15-09-19-30-393','acrylic_tube',#84895,
 #84866);
-#84871=PRODUCT_DEFINITION('2026-06-16-09-43-31-234','Konfiguration 1',#84896,
-#84866);
+#84871=PRODUCT_DEFINITION('2026-12-09-16-50-11-984',
+'sase_end_cap_flanged',#84896,#84866);
 #84872=PRODUCT_DEFINITION('2026-07-17-12-11-15-569',
-'Sylphium_fliter_bottom_part',#84897,#84866);
-#84873=PRODUCT_DEFINITION('Sase_Lid_cor_dim','Sase_Lid_cor_dim',#84898,
+'sase_filter_holder_base',#84897,#84866);
+#84873=PRODUCT_DEFINITION('Sase_Lid_cor_dim','sase_lid',#84898,#84866);
+#84874=PRODUCT_DEFINITION('2026-07-17-14-45-25-340',
+'sase_filter_holder_lid',#84899,#84866);
+#84875=PRODUCT_DEFINITION('Battery_Housing_redesigned','sase_chassis',#84900,
 #84866);
-#84874=PRODUCT_DEFINITION('2026-07-17-14-45-25-340','NewLid',#84899,#84866);
-#84875=PRODUCT_DEFINITION('Battery_Housing_redesigned',
-'Battery_Housing_redesigned',#84900,#84866);
-#84876=PRODUCT_DEFINITION('2026-06-19-09-43-08-112','new_battery_lid',#84901,
-#84866);
+#84876=PRODUCT_DEFINITION('2026-06-19-09-43-08-112',
+'sase_cover_battery',#84901,#84866);
 #84877=PRODUCT_DEFINITION('2026-12-07-15-57-13-374-057',
 'X_ring_compressed',#84902,#84866);
 #84878=PRODUCT_DEFINITION('2026-12-07-15-37-38-589-578',
 '25d-metal-gearmotor-34-47',#84903,#84866);
 #84879=PRODUCT_DEFINITION('2026-06-03-09-37-49-770',
-'motorSleeve_right_new',#84904,#84866);
+'sase_motor_sleeve_right',#84904,#84866);
 #84880=PRODUCT_DEFINITION('2026-12-07-16-05-35-349-807',
-'motorSleeve_left_new',#84905,#84866);
+'sase_motor_sleeve_left',#84905,#84866);
 #84881=PRODUCT_DEFINITION('2026-12-07-15-37-38-590-579',
 '100_series_pump_head_only',#84906,#84866);
 #84882=PRODUCT_DEFINITION('2026-12-07-15-37-38-594-583',
@@ -94371,31 +94371,31 @@ SOLID_ANGLE_UNIT()
 #84914=PRODUCT_DEFINITION_FORMATION('',$,#84967);
 #84915=PRODUCT_DEFINITION_FORMATION('',$,#84968);
 #84916=PRODUCT_DEFINITION_FORMATION('',$,#84969);
-#84917=PRODUCT_RELATED_PRODUCT_CATEGORY('Assembly','Assembly',(#84945));
+#84917=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_Assembly','sase_Assembly',
+(#84945));
 #84918=PRODUCT_RELATED_PRODUCT_CATEGORY('acrylic_window',
 'acrylic_window',(#84946));
-#84919=PRODUCT_RELATED_PRODUCT_CATEGORY('fixed_endcap_cor_dim',
-'fixed_endcap_cor_dim',(#84947));
+#84919=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_end_cap_fixed',
+'sase_end_cap_fixed',(#84947));
 #84920=PRODUCT_RELATED_PRODUCT_CATEGORY('acrylic_tube','acrylic_tube',(#84948));
-#84921=PRODUCT_RELATED_PRODUCT_CATEGORY('Konfiguration 1',
-'Konfiguration 1',(#84949));
-#84922=PRODUCT_RELATED_PRODUCT_CATEGORY('Sylphium_fliter_bottom_part',
-'Sylphium_fliter_bottom_part',(#84950));
-#84923=PRODUCT_RELATED_PRODUCT_CATEGORY('Sase_Lid_cor_dim',
-'Sase_Lid_cor_dim',(#84951));
-#84924=PRODUCT_RELATED_PRODUCT_CATEGORY('NewLid','NewLid',(#84952));
-#84925=PRODUCT_RELATED_PRODUCT_CATEGORY('Battery_Housing_redesigned',
-'Battery_Housing_redesigned',(#84953));
-#84926=PRODUCT_RELATED_PRODUCT_CATEGORY('new_battery_lid',
-'new_battery_lid',(#84954));
+#84921=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_end_cap_flanged',
+'sase_end_cap_flanged',(#84949));
+#84922=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_filter_holder_base',
+'sase_filter_holder_base',(#84950));
+#84923=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_lid','sase_lid',(#84951));
+#84924=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_filter_holder_lid',
+'sase_filter_holder_lid',(#84952));
+#84925=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_chassis','sase_chassis',(#84953));
+#84926=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_cover_battery',
+'sase_cover_battery',(#84954));
 #84927=PRODUCT_RELATED_PRODUCT_CATEGORY('X_ring_compressed',
 'X_ring_compressed',(#84955));
 #84928=PRODUCT_RELATED_PRODUCT_CATEGORY('25d-metal-gearmotor-34-47',
 '25d-metal-gearmotor-34-47',(#84956));
-#84929=PRODUCT_RELATED_PRODUCT_CATEGORY('motorSleeve_right_new',
-'motorSleeve_right_new',(#84957));
-#84930=PRODUCT_RELATED_PRODUCT_CATEGORY('motorSleeve_left_new',
-'motorSleeve_left_new',(#84958));
+#84929=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_motor_sleeve_right',
+'sase_motor_sleeve_right',(#84957));
+#84930=PRODUCT_RELATED_PRODUCT_CATEGORY('sase_motor_sleeve_left',
+'sase_motor_sleeve_left',(#84958));
 #84931=PRODUCT_RELATED_PRODUCT_CATEGORY('100_series_pump_head_only',
 '100_series_pump_head_only',(#84959));
 #84932=PRODUCT_RELATED_PRODUCT_CATEGORY('52417-1 120 series assembly_1',
@@ -94424,23 +94424,22 @@ SOLID_ANGLE_UNIT()
 #84943=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #84944=PRODUCT_CONTEXT('part definition',#84943,'mechanical');
-#84945=PRODUCT('2026-07-15-09-44-29-405','Assembly',$,(#84944));
+#84945=PRODUCT('2026-07-15-09-44-29-405','sase_Assembly',$,(#84944));
 #84946=PRODUCT('2026-07-15-09-43-10-196','acrylic_window',$,(#84944));
-#84947=PRODUCT('2026-06-18-13-26-50-425','fixed_endcap_cor_dim',$,(#84944));
+#84947=PRODUCT('2026-06-18-13-26-50-425','sase_end_cap_fixed',$,(#84944));
 #84948=PRODUCT('2026-07-15-09-19-30-393','acrylic_tube',$,(#84944));
-#84949=PRODUCT('2026-06-16-09-43-31-234','Konfiguration 1',$,(#84944));
-#84950=PRODUCT('2026-07-17-12-11-15-569','Sylphium_fliter_bottom_part',
-$,(#84944));
-#84951=PRODUCT('Sase_Lid_cor_dim','Sase_Lid_cor_dim',$,(#84944));
-#84952=PRODUCT('2026-07-17-14-45-25-340','NewLid',$,(#84944));
-#84953=PRODUCT('Battery_Housing_redesigned',
-'Battery_Housing_redesigned',$,(#84944));
-#84954=PRODUCT('2026-06-19-09-43-08-112','new_battery_lid',$,(#84944));
+#84949=PRODUCT('2026-12-09-16-50-11-984','sase_end_cap_flanged',$,(#84944));
+#84950=PRODUCT('2026-07-17-12-11-15-569','sase_filter_holder_base',$,(#84944));
+#84951=PRODUCT('Sase_Lid_cor_dim','sase_lid',$,(#84944));
+#84952=PRODUCT('2026-07-17-14-45-25-340','sase_filter_holder_lid',$,(#84944));
+#84953=PRODUCT('Battery_Housing_redesigned','sase_chassis',$,(#84944));
+#84954=PRODUCT('2026-06-19-09-43-08-112','sase_cover_battery',$,(#84944));
 #84955=PRODUCT('2026-12-07-15-57-13-374-057','X_ring_compressed',$,(#84944));
 #84956=PRODUCT('2026-12-07-15-37-38-589-578',
 '25d-metal-gearmotor-34-47','STEP AP214',(#84944));
-#84957=PRODUCT('2026-06-03-09-37-49-770','motorSleeve_right_new',$,(#84944));
-#84958=PRODUCT('2026-12-07-16-05-35-349-807','motorSleeve_left_new',$,(#84944));
+#84957=PRODUCT('2026-06-03-09-37-49-770','sase_motor_sleeve_right',$,(#84944));
+#84958=PRODUCT('2026-12-07-16-05-35-349-807','sase_motor_sleeve_left',$,
+(#84944));
 #84959=PRODUCT('2026-12-07-15-37-38-590-579',
 '100_series_pump_head_only','STEP AP203',(#84944));
 #84960=PRODUCT('2026-12-07-15-37-38-594-583',

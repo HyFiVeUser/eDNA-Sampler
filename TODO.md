@@ -12,7 +12,7 @@ Open work before the repository is published. Tick items off as they are done.
 - [x] SASe V2: assembly as STEP, every custom part as STEP + STL
 - [x] Blue Robotics: assembly as STEP, every custom part as STEP + STL
 - [x] Consistent English file names (`sase_…` for SASe V2, `br_…` for Blue Robotics)
-- [ ] Rename the components in Fusion the same way, so future exports match
+- [x] Rename the components in Fusion the same way (only `acrylic_window` still has its old name in Fusion; the export script renames it)
 - [ ] Check that vendor models inside `sase_assembly.step` / `br_assembly.step` (Blue Robotics, Pololu, Williamson, switch) may be redistributed, otherwise replace them with simple placeholders
 - [ ] Renders / photos of both versions as built
 
