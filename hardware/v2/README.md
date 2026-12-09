@@ -1,9 +1,9 @@
 # Version 2 – "Blue Robotics version"
 
-> **Draft.** Part list derived from the Fusion 360 assembly `cad/native/Assembly_V2.f3z` (assembly version 16).
+> **Draft.** Part list derived from the Fusion 360 assembly `cad/native/br_assembly.f3z` (assembly version 16).
 > Items marked **ASSUMPTION** or **TODO** need confirmation.
 
-![V2 assembly](images/assembly.png)
+![V2 assembly](images/br_assembly.png)
 
 **Status:** <prototype / field-tested / recommended>
 **Based on:** SASe V3c (and Version 1?)
@@ -13,16 +13,16 @@
 
 ### Custom parts (designed in this project)
 
-Whole assembly: [`cad/step/Assembly_V2.step`](cad/step/Assembly_V2.step) (includes the vendor models for reference).
+Whole assembly: [`cad/step/br_assembly.step`](cad/step/br_assembly.step) (includes the vendor models for reference).
 
 | Part | STEP | STL | Qty | Size (mm) | Replaces SASe part | Notes |
 |---|---|---|---|---|---|---|
-| Pump end cap | [EndCap_Pump.step](cad/step/EndCap_Pump.step) | [EndCap_Pump.stl](print/stl/EndCap_Pump.stl) | 1 | 95 × 89 × 6 | Lid | carries pump head, motor and switch. **Aluminium, machined from a Blue Robotics blank end cap `WTE3-M-END-CAP-R1`** (bought as stock) |
-| Motor sleeve | [Motor_sleeve_BR.step](cad/step/Motor_sleeve_BR.step) | [Motor_sleeve_BR.stl](print/stl/Motor_sleeve_BR.stl) | 1 | 35 × 34 × 15 | Motor sleeve left/right | |
-| Rail | [RAILS_individual_115.step](cad/step/RAILS_individual_115.step) | [RAILS_individual_115.stl](print/stl/RAILS_individual_115.stl) | 2 | 15 × 6 × 116 | – (new) | 115 mm |
-| Round tray | [Tray_individual_3_Corner.step](cad/step/Tray_individual_3_Corner.step) | [Tray_individual_3_Corner.stl](print/stl/Tray_individual_3_Corner.stl) | 2 | 69 × 74 × 6 | – (new) | |
-| Electronics tray | [Tray_rect_individual_OSBK.step](cad/step/Tray_rect_individual_OSBK.step) | [Tray_rect_individual_OSBK.stl](print/stl/Tray_rect_individual_OSBK.stl) | 1 | 68 × 12 × 62 | Circuit housing + face plate | carries the OSBK boards |
-| Battery holder bar | [Batteriehalturung.step](cad/step/Batteriehalturung.step) | [Batteriehalturung.stl](print/stl/Batteriehalturung.stl) | 3 | 7 × 82 × 3.5 | Battery housing + cover | |
+| Pump end cap | [br_end_cap_pump.step](cad/step/br_end_cap_pump.step) | [br_end_cap_pump.stl](print/stl/br_end_cap_pump.stl) | 1 | 95 × 89 × 6 | Lid | carries pump head, motor and switch. **Aluminium, machined from a Blue Robotics blank end cap `WTE3-M-END-CAP-R1`** (bought as stock). Machining drawing: [drawings/br_end_cap_pump_drawing_rev2.pdf](drawings/br_end_cap_pump_drawing_rev2.pdf) |
+| Motor sleeve | [br_motor_sleeve.step](cad/step/br_motor_sleeve.step) | [br_motor_sleeve.stl](print/stl/br_motor_sleeve.stl) | 1 | 35 × 34 × 15 | Motor sleeve left/right | |
+| Rail | [br_rail_115mm.step](cad/step/br_rail_115mm.step) | [br_rail_115mm.stl](print/stl/br_rail_115mm.stl) | 2 | 15 × 6 × 116 | – (new) | 115 mm |
+| Round tray | [br_tray_battery.step](cad/step/br_tray_battery.step) | [br_tray_battery.stl](print/stl/br_tray_battery.stl) | 2 | 69 × 74 × 6 | – (new) | |
+| Electronics tray | [br_tray_electronics.step](cad/step/br_tray_electronics.step) | [br_tray_electronics.stl](print/stl/br_tray_electronics.stl) | 1 | 68 × 12 × 62 | Circuit housing + face plate | carries the OSBK boards |
+| Battery retainer | [br_retainer_battery.step](cad/step/br_retainer_battery.step) | [br_retainer_battery.stl](print/stl/br_retainer_battery.stl) | 3 | 7 × 82 × 3.5 | Battery housing + cover | |
 
 Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
 
@@ -32,7 +32,7 @@ Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fu
 |---|---|---|---|
 | `BR-102649-240_RevA` | Acrylic tube, 3" series, 240 mm | Blue Robotics | 1 |
 | `BR-100416_RevC` | O-ring flange, 3" series | Blue Robotics | 2? |
-| `WTE3-M-END-CAP-R1` | Blank end cap, 3" series | Blue Robotics | 2 (one closes the tube, one is machined into `EndCap_Pump`) |
+| `WTE3-M-END-CAP-R1` | Blank end cap, 3" series | Blue Robotics | 2 (one closes the tube, one is machined into `br_end_cap_pump`) |
 | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum` | M10 rotary on/off switch | TODO (Blue Robotics?) | 1 |
 | `25d-metal-gearmotor-34-47` | 25D metal gearmotor 34:1 with encoder | Pololu | 1 |
 | `100_series_pump_head_only` | 100-series peristaltic pump head | Williamson | 1 |
