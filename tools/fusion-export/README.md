@@ -12,7 +12,7 @@ STEP of the whole assembly, STEP + STL of every custom part, and `parts_export.c
 ## Use
 1. Open the assembly (e.g. `br_assembly`).
 2. Shift+S › select `ExportForRepo` › **Run**.
-3. Choose the target folder, e.g. `hardware/v2` of the repository.
+3. Choose the target folder, e.g. `hardware/bluerobotics` of the repository.
 
 Purchased parts (Blue Robotics, Pololu, pump head, switch, …) are not exported but listed in the CSV.
 Adjust `SKIP_PREFIXES` and `RENAME` at the top of the script if needed.

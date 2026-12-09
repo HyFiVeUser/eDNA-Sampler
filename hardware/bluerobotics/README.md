@@ -1,12 +1,12 @@
-# Version 2 – "Blue Robotics version"
+# Blue Robotics version
 
 > **Draft.** Part list derived from the Fusion 360 assembly `cad/native/br_assembly.f3z` (assembly version 16).
 > Items marked **ASSUMPTION** or **TODO** need confirmation.
 
-![V2 assembly](images/br_assembly.png)
+![Blue Robotics assembly](images/br_assembly.png)
 
 **Status:** <prototype / field-tested / recommended>
-**Based on:** SASe V3c (and Version 1?)
+**Based on:** SASe V3c (and SASe V2?)
 **Key idea:** replaces the SASe PVC/epoxy housing with an off-the-shelf Blue Robotics watertight enclosure (3" series, acrylic tube, O-ring flanges). One pump head sits outside on a custom end cap; motor, electronics and battery are inside on a rail-and-tray frame. Electronics are based on the open-source **OSBK** modules from AWI instead of the SASe Teensy board. Preservation is done **manually after retrieval**, not in the device (see below).
 
 ## Parts
@@ -57,13 +57,13 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 
 ## Design decisions
 
-- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. V2 has only one pump head; the filter is preserved by hand after retrieval, because of concerns about contamination/purity when the preservative system is integrated.
-- **One pump instead of two.** V1 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. V2 goes back to one pump with a larger 12-cell battery pack.
+- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval, because of concerns about contamination/purity when the preservative system is integrated.
+- **One pump instead of two.** SASe V2 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. The Blue Robotics version goes back to one pump with a larger 12-cell battery pack.
 - **Off-the-shelf enclosure** (Blue Robotics) instead of a glued PVC/SLA housing. TODO: one sentence on why (depth rating, reusability, no epoxy?).
 
 ## Open questions
 
-See [TODO.md](../../TODO.md). V2-specific:
+See [TODO.md](../../TODO.md). Blue Robotics-specific:
 - Filter mount (Sterivex holder, tubing, check valves) is not designed yet.
 - Battery chemistry and voltage of the 12-cell pack.
 - Depth rating tested?

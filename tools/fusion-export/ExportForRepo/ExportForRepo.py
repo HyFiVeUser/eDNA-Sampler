@@ -9,7 +9,7 @@ Exports the open assembly into the repository layout of one hardware version:
         print/stl/<part>.stl           one file per custom part (binary, high quality)
         parts_export.csv               part list: name, quantity, bodies, material, mass, files
 
-Choose hardware/v1 or hardware/v2 of the repository as the folder.
+Choose hardware/sase-v2 or hardware/bluerobotics of the repository as the folder.
 Purchased parts (vendor models) are skipped: edit SKIP_PREFIXES below.
 Components without bodies (pure sub-assemblies) are skipped.
 """
@@ -38,7 +38,7 @@ SKIP_PREFIXES = [
 # File names used in the repository (Fusion component name -> file name).
 # Not needed any more once the components are renamed in Fusion itself.
 RENAME = {
-    # Version 1 (adapted SASe)
+    # SASe V2 (adapted SASe)
     'Sase_Lid_cor_dim': 'sase_lid',
     'fixed_endcap_cor_dim': 'sase_end_cap_fixed',
     'Konfiguration 1': 'sase_end_cap_flanged',
@@ -50,7 +50,7 @@ RENAME = {
     'Sylphium_fliter_bottom_part': 'sase_filter_holder_base',
     'NewLid': 'sase_filter_holder_lid',
     'acrylic_window': 'sase_acrylic_window',
-    # Version 2 (Blue Robotics)
+    # Blue Robotics version
     'EndCap_Pump': 'br_end_cap_pump',
     'Motor_sleeve_BR': 'br_motor_sleeve',
     'RAILS_individual_115': 'br_rail_115mm',
@@ -91,7 +91,7 @@ def run(context):
             return
 
         dlg = _ui.createFolderDialog()
-        dlg.title = 'Choose the version folder of the repository (e.g. hardware/v2)'
+        dlg.title = 'Choose the version folder of the repository (e.g. hardware/bluerobotics)'
         if dlg.showDialog() != adsk.core.DialogResults.DialogOK:
             return
         out = dlg.folder
