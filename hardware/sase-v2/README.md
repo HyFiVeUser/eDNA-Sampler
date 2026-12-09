@@ -1,15 +1,17 @@
-# Version 1 – adapted SASe
+# SASe V2 – adapted SASe
 
 > **Draft.** Part list derived from the Fusion 360 assembly `cad/native/sase_assembly.f3z` (assembly version 11).
 > Items marked **ASSUMPTION** or **TODO** need confirmation.
 
-![V1 assembly](images/sase_assembly.png)
+![SASe V2 assembly](images/sase_assembly.png)
 
-**Status:** first build; superseded by [Version 2](../v2/)
+> *SASe V2* is our further development of the original SASe V3c – not an earlier version of the original.
 
-> **Known issue: leaks.** The 3D-printed and glued housing parts (end caps, lid) were not reliably watertight in our builds. This is why Version 2 uses a Blue Robotics enclosure. The concept could work with a revised design of the printed sealing parts.
+**Status:** first build; superseded by [Blue Robotics version](../bluerobotics/)
+
+> **Known issue: leaks.** The 3D-printed and glued housing parts (end caps, lid) were not reliably watertight in our builds. This is why the Blue Robotics version uses an off-the-shelf enclosure. The concept could work with a revised design of the printed sealing parts.
 **Based on:** SASe V3c
-**Key idea:** keeps the SASe concept (3D-printed end caps and lid, two pumps on the lid, acrylic window) but with corrected dimensions, a clear acrylic tube instead of the PVC pipe (ASSUMPTION), a redesigned battery/electronics frame and an external filter holder. Electronics are already the OSBK modules (same as V2), with two motor drivers.
+**Key idea:** keeps the SASe concept (3D-printed end caps and lid, two pumps on the lid, acrylic window) but with corrected dimensions, a clear acrylic tube instead of the PVC pipe (ASSUMPTION), a redesigned battery/electronics frame and an external filter holder. Electronics are already the OSBK modules (same as the Blue Robotics version), with two motor drivers.
 
 **Two sampling pumps, no preservative pump.** Preservation is done by hand after retrieval, so the SASe preservative pump (99:1) was not needed. Instead a second 34:1 pump was fitted to take two samples at the same time. In practice the 8× AA batteries had to be replaced after one, at most two, double samples – one reason for the larger battery pack in V2.
 
@@ -53,11 +55,11 @@ Full part list: [`bom.csv`](bom.csv).
 
 ## Electronics
 
-Same as [Version 2](../v2/README.md#electronics): OSBK **m2** + **i2** (v2.0, AWI), but with **two** Hailege DRV8871 motor driver boards (one per pump). Replaces the SASe board / Teensy 3.5.
+Same as [Blue Robotics version](../bluerobotics/README.md#electronics): OSBK **m2** + **i2** (v2.0, AWI), but with **two** Hailege DRV8871 motor driver boards (one per pump). Replaces the SASe board / Teensy 3.5.
 
 ## Open questions
 
-See [TODO.md](../../TODO.md). V1-specific:
+See [TODO.md](../../TODO.md). SASe V2-specific:
 
 ## Build notes
 

@@ -1,4 +1,4 @@
-Designator,Component,Number,Source of Materials,Material type,Changed vs. V1,Files,Notes
+Designator,Component,Number,Source of Materials,Material type,Changed vs. SASe V2,Files,Notes
 Pump End Cap,Custom,1,"Machined from Blue Robotics blank end cap WTE3-M-END-CAP-R1",Aluminium,new,br_end_cap_pump.step / .stl,"95 x 89 x 6 mm; carries pump head, motor and switch"
 Motor Sleeve,Custom,1,3D printed (powder bed),Nylon (solid),new,br_motor_sleeve.step / .stl,
 Rail,Custom,2,3D printed (powder bed),Nylon (solid),new,br_rail_115mm.step / .stl,115 mm
