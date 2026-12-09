@@ -35,8 +35,28 @@ SKIP_PREFIXES = [
     'acrylic_tube',
 ]
 
-# Optional: give components a clearer file name, e.g. {'Konfiguration 1': 'flanged_endcap'}
+# File names used in the repository (Fusion component name -> file name).
+# Not needed any more once the components are renamed in Fusion itself.
 RENAME = {
+    # Version 1 (adapted SASe)
+    'Sase_Lid_cor_dim': 'sase_lid',
+    'fixed_endcap_cor_dim': 'sase_end_cap_fixed',
+    'Konfiguration 1': 'sase_end_cap_flanged',
+    'flanged_Endcap_cor_dim': 'sase_end_cap_flanged',
+    'motorSleeve_left_new': 'sase_motor_sleeve_left',
+    'motorSleeve_right_new': 'sase_motor_sleeve_right',
+    'Battery_Housing_redesigned': 'sase_chassis',
+    'new_battery_lid': 'sase_cover_battery',
+    'Sylphium_fliter_bottom_part': 'sase_filter_holder_base',
+    'NewLid': 'sase_filter_holder_lid',
+    'acrylic_window': 'sase_acrylic_window',
+    # Version 2 (Blue Robotics)
+    'EndCap_Pump': 'br_end_cap_pump',
+    'Motor_sleeve_BR': 'br_motor_sleeve',
+    'RAILS_individual_115': 'br_rail_115mm',
+    'Tray_individual_3_Corner': 'br_tray_battery',
+    'Tray_rect_individual_OSBK': 'br_tray_electronics',
+    'Batteriehalturung': 'br_retainer_battery',
 }
 
 EXPORT_STEP = True

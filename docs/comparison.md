@@ -20,7 +20,7 @@
 | Microcontroller | Teensy 3.5 | OSBK m2 mainboard v2.0 (AWI) | OSBK m2 mainboard v2.0 (AWI) |
 | User interface | 0.96" OLED + IR remote; reed switch (magnet) | + M10 rotary on/off switch | TODO |
 | Data logging | microSD card (SdFat) | TODO | TODO |
-| Power | 8× AA NiMH (12 V + 6 V tap) | 8× AA holder in `Battery_Housing_redesigned` | 12-cell pack, TODO chemistry/voltage |
+| Power | 8× AA NiMH (12 V + 6 V tap) | 8× AA holder in `sase_chassis` | 12-cell pack, TODO chemistry/voltage |
 | PCB | Custom 2-layer, 64.2 × 64.2 mm (SASeBoard15) | OSBK m2 + i2 v2.0; 2× Hailege DRV8871 motor driver | OSBK m2 + i2 v2.0; Hailege DRV8871 motor driver board |
 | Firmware | SASeV3c (Arduino/Teensyduino) | TODO | TODO |
 | Approx. material cost | see `upstream/sase-v3c/docs/bom.csv` (USD, 2021) | TODO | TODO |
@@ -30,14 +30,14 @@
 
 | Part (SASe name) | SASe file | V1 | V2 | Why changed |
 |---|---|---|---|---|
-| Fixed end cap | `saseFixedEndCap.stl` | `fixed_endcap_cor_dim` | Blue Robotics blank end cap (purchased) | off-the-shelf enclosure |
-| Flanged end cap | `saseFlangedEndcap.stl` | `flanged_Endcap_cor_dim` | Blue Robotics O-ring flange (purchased) | off-the-shelf enclosure |
-| Lid | `saseLid.stl` | `Sase_Lid_cor_dim` | `EndCap_Pump` | pump head mounted outside |
-| Motor sleeve left / right | `motorSleeveLeft/Right.stl` | `motorSleeve_left_new` / `_right_new` | `Motor_sleeve_BR` (one sleeve) | only one motor |
-| Sample cartridge + cover | `sampleCartridge.stl`, `sampleCartridgeCover.stl` | `Sylphium_fliter_bottom_part` + `NewLid` | TODO – filter mount open | |
-| Circuit housing + face plate | `saseCircuitHousing.stl`, `saseCHFacePlate.stl` | TODO | `Tray_rect_individual_OSBK` on `RAILS_individual_115` | OSBK electronics |
-| Battery housing + cover | `saseBattHousing.stl`, `saseBattCover.stl` | `Battery_Housing_redesigned` + `new_battery_lid` | `Batteriehalturung` + `Tray_individual_3_Corner` | |
-| Acrylic window / test cap | `acrylicWindow.dxf`, `acrylicTestCap.dxf` | `acrylic_window` | not needed (acrylic tube) | |
+| Fixed end cap | `saseFixedEndCap.stl` | `sase_end_cap_fixed` | Blue Robotics blank end cap (purchased) | off-the-shelf enclosure |
+| Flanged end cap | `saseFlangedEndcap.stl` | `sase_end_cap_flanged` | Blue Robotics O-ring flange (purchased) | off-the-shelf enclosure |
+| Lid | `saseLid.stl` | `sase_lid` | `br_end_cap_pump` | pump head mounted outside |
+| Motor sleeve left / right | `motorSleeveLeft/Right.stl` | `sase_motor_sleeve_left` / `_right_new` | `br_motor_sleeve` (one sleeve) | only one motor |
+| Sample cartridge + cover | `sampleCartridge.stl`, `sampleCartridgeCover.stl` | `sase_filter_holder_base` + `sase_filter_holder_lid` | TODO – filter mount open | |
+| Circuit housing + face plate | `saseCircuitHousing.stl`, `saseCHFacePlate.stl` | TODO | `br_tray_electronics` on `br_rail_115mm` | OSBK electronics |
+| Battery housing + cover | `saseBattHousing.stl`, `saseBattCover.stl` | `sase_chassis` + `sase_cover_battery` | `br_retainer_battery` + `br_tray_battery` | |
+| Acrylic window / test cap | `acrylicWindow.dxf`, `acrylicTestCap.dxf` | `sase_acrylic_window` | not needed (acrylic tube) | |
 | Circuit board | `SASeBoard15` Gerber | OSBK m2 + i2 v2.0, 2× DRV8871 driver | OSBK m2 + i2 v2.0, DRV8871 driver | |
 | Firmware | `SASeV3c.ino` | TODO | TODO | |
 | *New parts* | – | TODO | TODO | |

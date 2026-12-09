@@ -10,7 +10,7 @@ STEP of the whole assembly, STEP + STL of every custom part, and `parts_export.c
 3. Click **+** and choose the `ExportForRepo` folder ("Script or add-in from device").
 
 ## Use
-1. Open the assembly (e.g. `Assembly_V2`).
+1. Open the assembly (e.g. `br_assembly`).
 2. Shift+S › select `ExportForRepo` › **Run**.
 3. Choose the target folder, e.g. `hardware/v2` of the repository.
 
