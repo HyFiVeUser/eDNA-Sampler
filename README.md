@@ -70,13 +70,14 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 This repository is the result of our work in the Project PrimePrevention, part of the MareXtreme-Mission from the German Marine Research Alliance. This Project and Mission have been funded by the Federal Ministry of Research, Technology and Space.
 
 <p align="center">
-   src="docs/images/logos/logo_prime_prevention.svg" alt="PrimePrevention Project Logo" height="60"
-   src="docs/images/logos/logo_dam.svg" alt="German Marine Research Alliance Logo" height="60"
-   src="docs/images/logos/logo_bmftr.svg" alt="Funding Ministry of Research, Technology and Space" height="60"
-   src="docs/images/logos/logo_marextreme.svg" alt="MareXtreme Mission Logo" height="60"   
+   <img src="docs/images/logos/logo_prime_prevention.svg" alt="PrimePrevention Project Logo" height="80">
+   <img src="docs/images/logos/logo_marextreme.svg" alt="MareXtreme Mission Logo" height="80">
+   <img src="docs/images/logos/logo_bmftr.svg" alt="Funding Ministry of Research, Technology and Space" height="80">
+</p>
+<p align="center">
+   <img src="docs/images/logos/logo_dam_referenz.svg" alt="DAM-Mission Logo" height="50">
 </p>
    
-![PrimePrevention](docs/images/logo-PrimePrevention_RGB.svg)
 
 
 
