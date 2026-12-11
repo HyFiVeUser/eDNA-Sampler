@@ -69,6 +69,15 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ## Credits and origin
 This repository is the result of our work in the Project PrimePrevention, part of the MareXtreme-Mission from the German Marine Research Alliance. This Project and Mission have been funded by the Federal Ministry of Research, Technology and Space.
 
+<p align="center">
+   src="docs/images/logos/logo_prime_prevention.svg" alt="PrimePrevention Project Logo" height="60"
+   src="docs/images/logos/logo_dam.svg" alt="German Marine Research Alliance Logo" height="60"
+   src="docs/images/logos/logo_bmftr.svg" alt="Funding Ministry of Research, Technology and Space" height="60"
+   src="docs/images/logos/logo_marextreme.svg" alt="MareXtreme Mission Logo" height="60"   
+</p>
+   
+![PrimePrevention](docs/images/logo-PrimePrevention_RGB.svg)
+
 
 
 This project is a derivative of **SASe – Subsurface Automated Samplers for eDNA** by Nathan Formel, Ian C. Enochs, Christopher Sinigalliano, Sean R. Anderson and Luke R. Thompson (NOAA AOML), published in *HardwareX* (2021), doi:[10.1016/j.ohx.2021.e00239](https://doi.org/10.1016/j.ohx.2021.e00239). Original design files: Mendeley Data, doi:[10.17632/y3dgh36zt9.2](https://doi.org/10.17632/y3dgh36zt9.2), licensed CC BY 4.0. Details in [NOTICE.md](NOTICE.md).
