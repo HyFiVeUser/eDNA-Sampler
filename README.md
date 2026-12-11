@@ -3,7 +3,7 @@
 > **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
 
 <One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
-*Example (ASSUMPTION):* A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sterivex filter and preserves the eDNA in situ, derived from the open-source SASe sampler.
+A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
 
 ![Blue Robotics assembly](hardware/bluerobotics/images/br_assembly.png)
 
