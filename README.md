@@ -3,7 +3,7 @@
 > **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
 
 <One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
-*Example (ASSUMPTION):* A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sterivex filter and preserves the eDNA in situ, derived from the open-source SASe sampler.
+A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
 
 ![Blue Robotics assembly](hardware/bluerobotics/images/br_assembly.png)
 
@@ -67,6 +67,19 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ```
 
 ## Credits and origin
+This repository is the result of our work in the Project PrimePrevention, part of the MareXtreme-Mission from the German Marine Research Alliance. This Project and Mission have been funded by the Federal Ministry of Research, Technology and Space.
+
+<p align="center">
+   <img src="docs/images/logos/logo_prime_prevention.svg" alt="PrimePrevention Project Logo" height="80">&nbsp;&nbsp;&nbsp;&nbsp
+   <img src="docs/images/logos/logo_marextreme.svg" alt="MareXtreme Mission Logo" height="80">&nbsp;&nbsp;&nbsp;&nbsp
+   <img src="docs/images/logos/logo_bmftr.svg" alt="Funding Ministry of Research, Technology and Space" height="80">
+</p>
+<p align="center">
+   <img src="docs/images/logos/logo_dam_referenz.svg" alt="DAM-Mission Logo" height="50">
+</p>
+   
+
+
 
 This project is a derivative of **SASe – Subsurface Automated Samplers for eDNA** by Nathan Formel, Ian C. Enochs, Christopher Sinigalliano, Sean R. Anderson and Luke R. Thompson (NOAA AOML), published in *HardwareX* (2021), doi:[10.1016/j.ohx.2021.e00239](https://doi.org/10.1016/j.ohx.2021.e00239). Original design files: Mendeley Data, doi:[10.17632/y3dgh36zt9.2](https://doi.org/10.17632/y3dgh36zt9.2), licensed CC BY 4.0. Details in [NOTICE.md](NOTICE.md).
 
@@ -81,5 +94,4 @@ All hardware designs, documentation and code in this repository are released und
 If you use this design, please cite both this repository (see [CITATION.cff](CITATION.cff)) and the original SASe paper.
 
 ## Contact
-
-<Name, institution, e-mail or "open an issue">
+If you have any issues or questions please contact Andreas Hermann or Sascha Winkler, Thuenen Institute of Baltic Sea Fisheries. Write us at hyfive@thuenen.de or open an issue
