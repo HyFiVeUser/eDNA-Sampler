@@ -13,6 +13,8 @@
 | Finished sampler with the Sylphium filter holder outside the tube | Two units on a stand, with an optional drain bag to measure the filtered volume |
 | ![Inner frame: 8x AA holder, OSBK boards](images/photos/sase_open_electronics.jpg) | ![Inner frame: two motors and two DRV8871 drivers](images/photos/sase_open_motors_drivers.jpg) |
 | Inner frame out of the tube: 8× AA holder and OSBK boards | Other side: two 34:1 motors under the lid and the two DRV8871 driver boards |
+| ![Filter holder with Sylphium eDNA Dual Filter](images/photos/sase_filter_holder.jpg) | |
+| Filter holder with a Sylphium eDNA Dual Filter, lid held by magnets | |
 
 > *SASe V2* is our further development of the original SASe V3c – not an earlier version of the original.
 
