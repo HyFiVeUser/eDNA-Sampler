@@ -5,13 +5,22 @@
 
 ![SASe V2 assembly](images/sase_assembly.png)
 
+### As built
+
+| | |
+|---|---|
+| ![SASe V2 as built](images/photos/sase_built.jpg) | ![Two SASe V2 units on a stand with drain bag](images/photos/sase_built_pair_with_bag.jpg) |
+| Finished sampler with the Sylphium filter holder outside the tube | Two units on a stand, with an optional drain bag to measure the filtered volume |
+| ![Inner frame: 8x AA holder, OSBK boards](images/photos/sase_open_electronics.jpg) | ![Inner frame: two motors and two DRV8871 drivers](images/photos/sase_open_motors_drivers.jpg) |
+| Inner frame out of the tube: 8× AA holder and OSBK boards | Other side: two 34:1 motors under the lid and the two DRV8871 driver boards |
+
 > *SASe V2* is our further development of the original SASe V3c – not an earlier version of the original.
 
 **Status:** first build; superseded by [Blue Robotics version](../bluerobotics/)
 
 > **Known issue: leaks.** The 3D-printed and glued housing parts (end caps, lid) were not reliably watertight in our builds. This is why the Blue Robotics version uses an off-the-shelf enclosure. The concept could work with a revised design of the printed sealing parts.
 **Based on:** SASe V3c
-**Key idea:** keeps the SASe concept (3D-printed end caps and lid, two pumps on the lid, acrylic window) but with corrected dimensions, a clear acrylic tube instead of the PVC pipe (ASSUMPTION), a redesigned battery/electronics frame and an external filter holder. Electronics are already the OSBK modules (same as the Blue Robotics version), with two motor drivers.
+**Key idea:** keeps the SASe concept (3D-printed end caps and lid, two pumps on the lid, acrylic window) but with corrected dimensions, an acrylic tube (ID 80 mm, wall 5 mm) instead of the PVC pipe, a redesigned battery/electronics frame and an external filter holder. Electronics are already the OSBK modules (same as the Blue Robotics version), with two motor drivers.
 
 **Two sampling pumps, no preservative pump.** Preservation is done by hand after retrieval, so the SASe preservative pump (99:1) was not needed. Instead a second 34:1 pump was fitted to take two samples at the same time. In practice the 8× AA batteries had to be replaced after one, at most two, double samples – one reason for the larger battery pack in V2.
 
@@ -38,18 +47,20 @@ Whole assembly: [`cad/step/sase_assembly.step`](cad/step/sase_assembly.step).
 | Filter holder lid | [sase_filter_holder_lid.step](cad/step/sase_filter_holder_lid.step) | [.stl](print/stl/sase_filter_holder_lid.stl) | 1 | 70 × 116 × 5 | Sample cartridge cover | |
 | Acrylic window | [sase_acrylic_window.step](cad/step/sase_acrylic_window.step) | – | 1 | Ø 90 × 5 | Acrylic window | laser cut; see SASe [`acrylicWindow.dxf`](../../upstream/sase-v3c/laser/dxf/acrylicWindow.dxf) |
 
-Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
+Print settings: lid and both end caps in **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so they are as watertight as possible. The parts inside the tube or outside the pressure housing (motor sleeves, chassis, battery cover, filter holder) are **FDM-printed in PLA or ASA**. See [`bom.csv`](bom.csv).
 
 ### Purchased parts
 
 | Part | ASSUMPTION: what it is | Qty |
 |---|---|---|
-| `acrylic_tube` | clear acrylic tube, replaces 3" PVC pipe – size TODO | 1 |
+| `acrylic_tube` | acrylic tube, ID 80 mm, wall 5 mm (OD 90 mm), replaces 3" PVC pipe; does not need to be clear | 1 |
 | `100_series_pump_head_only` | Williamson 100-series pump head | 2 |
-| `25d-metal-gearmotor-34-47` | Pololu 25D gearmotor 34:1 with encoder (both motors 34:1) | 2 |
+| `25d-metal-gearmotor-34-47` | Pololu 25D gearmotor 34:1 without encoder (both motors 34:1) | 2 |
 | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum` | M10 rotary on/off switch (new vs. SASe) | 1 |
 | `X_ring_compressed` | shaft X-ring | 2 |
 | – | 8× AA battery holder (as SASe) | 1 |
+
+Screws, nuts, magnets, tubing, connectors and the optional drain bag are listed in [`bom.csv`](bom.csv).
 
 Full part list: [`bom.csv`](bom.csv).
 
