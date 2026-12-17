@@ -32,3 +32,6 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 
 ## [upstream] SASe V3c – 2021-09-10
 Original design by Formel et al., imported unchanged into `upstream/sase-v3c/`.
+### Added 2026-12-17
+- Original STEP files of all 11 printed parts (`upstream/sase-v3c/cad/step/`, from Mendeley Data Version 4), with a table matching them to the STLs
+- Note on the upstream SASeV4 firmware (Teensy 4.1 port, 2024), which is not copied
