@@ -43,7 +43,7 @@ Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fu
 | `battery_pack` (`battery_pack_12x`) | 12-cell battery pack – cell type? | TODO | 1 |
 | `X_ring_compressed` | shaft X-ring | – | 1 |
 
-> Vendor models are not exported as separate files; they only appear inside the assembly STEP. Full part list: [`bom.csv`](bom.csv).
+> Vendor models are not exported as separate files from the assembly. **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv).
 
 ## Electronics
 
