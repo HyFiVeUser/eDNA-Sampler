@@ -49,7 +49,7 @@ Whole assembly: [`cad/step/sase_assembly.step`](cad/step/sase_assembly.step).
 | Filter holder lid | [sase_filter_holder_lid.step](cad/step/sase_filter_holder_lid.step) | [.stl](print/stl/sase_filter_holder_lid.stl) | 1 | 70 × 116 × 5 | Sample cartridge cover | |
 | Acrylic window | [sase_acrylic_window.step](cad/step/sase_acrylic_window.step) | – | 1 | Ø 90 × 5 | Acrylic window | laser cut; see SASe [`acrylicWindow.dxf`](../../upstream/sase-v3c/laser/dxf/acrylicWindow.dxf) |
 
-Print settings: lid and both end caps in **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so they are as watertight as possible. The parts inside the tube or outside the pressure housing (motor sleeves, chassis, battery cover, filter holder) are **FDM-printed in PLA or ASA**. See [`bom.csv`](bom.csv).
+Print settings: lid and both end caps in **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so they are as watertight as possible. The parts inside the tube or outside the pressure housing (motor sleeves, chassis, battery cover, filter holder) are **FDM-printed in PLA or ASA** (ours were PLA). See [`bom.csv`](bom.csv).
 
 ### Purchased parts
 
