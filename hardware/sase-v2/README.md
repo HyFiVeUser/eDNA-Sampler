@@ -62,6 +62,8 @@ Print settings: lid and both end caps in **nylon, powder-bed fusion (SLS/MJF), p
 | `X_ring_compressed` | shaft X-ring | 2 |
 | – | 8× AA battery holder (as SASe) | 1 |
 
+Vendor models of pump head, motor and switch: [`cad/vendor_parts/`](cad/vendor_parts/).
+
 Screws, nuts, magnets, tubing, connectors and the optional drain bag are listed in [`bom.csv`](bom.csv).
 
 Full part list: [`bom.csv`](bom.csv).

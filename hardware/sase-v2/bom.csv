@@ -10,11 +10,11 @@ Filter Holder Base,Custom,1,3D printed FDM,PLA / ASA (solid),new,sase_filter_hol
 Filter Holder Lid,Custom,1,3D printed FDM,PLA / ASA (solid),new,sase_filter_holder_lid.step / .stl,
 Acrylic Window,Custom,1,Laser cut / order online,Acrylic,modified,sase_acrylic_window.step,89.9 mm dia x 5 mm; see upstream acrylicWindow.dxf
 Housing Tube,Acrylic tube – inner diameter 80 mm - wall thickness 5 mm,1,order online https://www.acrylic-store.de/acrylglas/acrylglas-rohre/gs-rohre.html,Acrylic,changed (was PVC pipe),,doesn't need to be transparent
-Pumps,Williamson 100-series peristaltic pump head,2,Williamson,Other,same,,come with screws to fix to lid
-Sample Motors,Pololu 25D metal gearmotor 34:1 without encoder,2,Pololu,Other,changed (SASe: 34:1 + 99:1),,two sampling pumps for two parallel samples; no preservative pump used
+Pumps,Williamson 100-series peristaltic pump head,2,Williamson,Other,same,cad/vendor_parts/pump/100_series_pump_head_only.STEP,come with screws to fix to lid
+Sample Motors,Pololu 25D metal gearmotor 34:1 without encoder,2,Pololu,Other,changed (SASe: 34:1 + 99:1),cad/vendor_parts/motor/25d-metal-gearmotor-34-47.step,two sampling pumps for two parallel samples; no preservative pump used
 Motor shaft X-Rings,AS568-007 X-ring,2,OringStore,Nitrile,same,,
 End cap O-Ring,AS568-236 O-ring,1,OringStore,Silicone,same,,for the Flanged End Cap only; the Fixed End Cap is glued in (as in SASe)
-On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,new,,
+On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,new,cad/vendor_parts/switch/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP,
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,License CERN-OHL-P-2.0
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,
 Motor driver,Hailege DRV8871 motor driver board,2,https://www.amazon.de/Hailege-DRV8871-Breakout-H-Bridge-6-5V-45V/dp/B0CJY3K2N3,Other,new (replaces MOSFETs),,one per pump

@@ -25,6 +25,10 @@ The assembly files `hardware/*/cad/step/Assembly_*.step` and the Fusion 360 arch
 (Blue Robotics, Pololu, Williamson, M10 switch) for reference only. They remain the property of their manufacturers and are
 not covered by this repository's license.
 
+`hardware/sase-v2/cad/vendor_parts/` and `hardware/bluerobotics/cad/vendor_parts/` hold unmodified manufacturer models of the
+pump head (Williamson 100 series), gearmotor (Pololu 25D 34:1) and M10 rotary on/off switch (Blu-Sub), for reference only.
+They remain the property of their manufacturers and are not covered by this repository's license.
+
 `hardware/bluerobotics/cad/bluerobotics_original/` holds unmodified original models of Blue Robotics 3" enclosure parts
 (acrylic tube, O-ring flange, blank end cap, clamp) as a fallback for building the enclosure without buying it.
 © Blue Robotics. The original watertight enclosure designs (flange, tube, blank end cap) were released by Blue Robotics under
