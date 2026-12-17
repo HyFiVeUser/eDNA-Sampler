@@ -11,6 +11,8 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 - Power: 12-cell battery pack instead of 8× AA
 ### Removed
 - Second pump: back to one sampling pump (batteries could not support two). Preservation stays manual (purity concerns with an integrated preservative system)
+### Added 2026-12-17
+- Original Blue Robotics models (acrylic tubes 150–400 mm, O-ring flange, blank end cap, clamp) in `hardware/bluerobotics/cad/bluerobotics_original/` as fallback if the enclosure is not bought from Blue Robotics
 ### Known issues
 - Filter mount not designed yet (see TODO.md)
 
