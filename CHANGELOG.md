@@ -19,11 +19,11 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 ## [sase-v2] SASe V2 (adapted SASe; not to be confused with the original SASe versions) – <YYYY-MM-DD>
 ### Changed (compared to SASe V3c)
 - Lid, fixed and flanged end cap redrawn with corrected dimensions
-- Clear acrylic tube instead of 3" PVC pipe (TODO: confirm)
+- Clear acrylic tube instead of 3" PVC pipe
 - Redesigned motor sleeves, battery housing and battery lid
-- Printed in nylon (powder bed, fully solid) instead of SLA resin
+- Lid, fixed and flanged end cap are printed in nylon (powder bed, fully solid) instead of SLA resin, inner parts and the filterholder were printed in PLA (FDM)
 - Preservative pump (99:1) replaced by a second 34:1 sampling pump: two samples in parallel; preservation done by hand
-- External filter holder (`sase_filter_holder_base` + `sase_filter_holder_lid`) instead of the SASe sample cartridge (TODO: confirm)
+- External filter holder (`sase_filter_holder_base` + `sase_filter_holder_lid`) instead of the SASe sample cartridge
 ### Added
 - M10 rotary on/off switch
 - Electronics: OSBK m2 + i2 (v2.0, AWI) with two Hailege DRV8871 motor drivers instead of the SASe board / Teensy 3.5

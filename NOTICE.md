@@ -17,7 +17,7 @@ https://creativecommons.org/licenses/by/4.0/
   bill of materials, build and operation instructions). Only macOS metadata files (`__MACOSX`, `.DS_Store`) were removed
   and the files were unzipped; `docs/bom.csv` is a CSV conversion of `BillofMaterials.docx`.
 - `hardware/sase-v2/`, `hardware/bluerobotics/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
-  `CHANGELOG.md` and `docs/comparison.md`. <TODO: name which parts are new designs and which are edits of SASe parts.>
+  `CHANGELOG.md` and `docs/comparison.md`.
 
 ## Vendor models
 
