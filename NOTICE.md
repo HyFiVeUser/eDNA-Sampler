@@ -8,12 +8,12 @@ Nathan Formel, Ian C. Enochs, Christopher Sinigalliano, Sean R. Anderson, Luke R
 *HardwareX* (2021). doi:10.1016/j.ohx.2021.e00239
 
 Design files: Nathan Formel, "SASe", Mendeley Data, Version 2 (10 Sep 2021),
-doi:10.17632/y3dgh36zt9.2. License: Creative Commons Attribution 4.0 International (CC BY 4.0),
+doi:10.17632/y3dgh36zt9.2; STEP files from Version 4 (31 May 2024), doi:10.17632/y3dgh36zt9.4. License: Creative Commons Attribution 4.0 International (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
 
 ## What was taken from SASe
 
-- `upstream/sase-v3c/` – an unmodified copy of the original files (firmware SASeV3c, STL, DXF, Gerber/drill files,
+- `upstream/sase-v3c/` – an unmodified copy of the original files (firmware SASeV3c, STL, STEP, DXF, Gerber/drill files,
   bill of materials, build and operation instructions). Only macOS metadata files (`__MACOSX`, `.DS_Store`) were removed
   and the files were unzipped; `docs/bom.csv` is a CSV conversion of `BillofMaterials.docx`.
 - `hardware/sase-v2/`, `hardware/bluerobotics/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
