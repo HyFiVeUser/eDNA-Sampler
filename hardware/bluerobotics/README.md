@@ -5,6 +5,10 @@
 
 ![Blue Robotics assembly](images/br_assembly.png)
 
+### As built
+
+<img src="images/photos/br_built.jpg" alt="Blue Robotics version as built" width="400">
+
 **Status:** <prototype / field-tested / recommended>
 **Based on:** SASe V3c (and SASe V2?)
 **Key idea:** replaces the SASe PVC/epoxy housing with an off-the-shelf Blue Robotics watertight enclosure (3" series, acrylic tube, O-ring flanges). One pump head sits outside on a custom end cap; motor, electronics and battery are inside on a rail-and-tray frame. Electronics are based on the open-source **OSBK** modules from AWI instead of the SASe Teensy board. Preservation is done **manually after retrieval**, not in the device (see below).
@@ -28,7 +32,7 @@ Whole assembly: [`cad/step/br_assembly.step`](cad/step/br_assembly.step) (includ
 | Electronics tray | [br_tray_electronics.step](cad/step/br_tray_electronics.step) | [br_tray_electronics.stl](print/stl/br_tray_electronics.stl) | 1 | 68 × 12 × 62 | Circuit housing + face plate | carries the OSBK boards |
 | Battery retainer | [br_retainer_battery.step](cad/step/br_retainer_battery.step) | [br_retainer_battery.stl](print/stl/br_retainer_battery.stl) | 3 | 7 × 82 × 3.5 | Battery housing + cover | |
 
-Print settings (both versions): **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
+Print settings: **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
 
 ### Purchased parts (vendor models in the assembly)
 
