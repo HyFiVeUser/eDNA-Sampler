@@ -2,22 +2,37 @@ Designator,Component,Number,Source of Materials,Material type,Changed vs. SASe,F
 Lid,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_lid.step / .stl,SASe lid with corrected dimensions
 Fixed End Cap,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_end_cap_fixed.step / .stl,corrected dimensions
 Flanged End Cap,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_end_cap_flanged.step / .stl,corrected dimensions
-Motor Sleeve Left,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_motor_sleeve_left.step / .stl,
-Motor Sleeve Right,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_motor_sleeve_right.step / .stl,
-Battery Housing,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_chassis.step / .stl,holds 8x AA holder and electronics
-Battery Lid,Custom,1,3D printed (powder bed),Nylon (solid),modified,sase_cover_battery.step / .stl,
-Filter Holder Base,Custom,1,3D printed (powder bed),Nylon (solid),new,sase_filter_holder_base.step / .stl,replaces SASe sample cartridge
-Filter Holder Lid,Custom,1,3D printed (powder bed),Nylon (solid),new,sase_filter_holder_lid.step / .stl,
-Acrylic Window,Custom,1,Laser cut,Acrylic,TODO,sase_acrylic_window.step,89.9 mm dia x 5 mm; see upstream acrylicWindow.dxf
-Housing Tube,Acrylic tube – size TODO,1,TODO,Acrylic,changed (was PVC pipe),,
-Pumps,"Williamson 100-series peristaltic pump head",2,Williamson,Other,same,,
-Sample Motors,"Pololu 25D metal gearmotor 34:1 with 48 CPR encoder",2,Pololu,Other,changed (SASe: 34:1 + 99:1),,two sampling pumps for two parallel samples; no preservative pump
+Motor Sleeve Left,Custom,1,3D printed FDM,PLA / ASA (solid),modified,sase_motor_sleeve_left.step / .stl,
+Motor Sleeve Right,Custom,1,3D printed FDM,PLA / ASA (solid),modified,sase_motor_sleeve_right.step / .stl,
+Battery Housing,Custom,1,3D printed  FDM,PLA / ASA ,modified,sase_chassis.step / .stl,holds 8x AA holder and electronics
+Battery Lid,Custom,1,3D printed FDM,PLA / ASA (solid),modified,sase_cover_battery.step / .stl,
+Filter Holder Base,Custom,1,3D printed FDM,PLA / ASA (solid),new,sase_filter_holder_base.step / .stl,replaces SASe sample cartridge
+Filter Holder Lid,Custom,1,3D printed  FDM,PLA / ASA (solid),new,sase_filter_holder_lid.step / .stl,
+Acrylic Window,Custom,1,Laser cut / order online,Acrylic,TODO,sase_acrylic_window.step,89.9 mm dia x 5 mm; see upstream acrylicWindow.dxf
+Housing Tube,Acrylic tube – inner diameter 80 mm - wall thickness 5 mm,1, order online https://www.acrylic-store.de/acrylglas/acrylglas-rohre/gs-rohre.html,Acrylic,changed (was PVC pipe),,doesn't need to be transparent
+Pumps,"Williamson 100-series peristaltic pump head",2,Williamson,Other,same,,come with screws to fix to lid
+Sample Motors,"Pololu 25D metal gearmotor 34:1 without encoder",2,Pololu,Other,changed (SASe: 34:1 + 99:1),,two sampling pumps for two parallel samples; no preservative pump used
 Motor shaft X-Rings,AS568-007 X-ring,2,OringStore,Nitrile,same,,
 On/off switch,M10 rotary on/off switch (Blu-Sub),1,TODO,Aluminium,new,,
-Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,CERN-OHL-P-2.0
-Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new,,
+Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,License CERN-OHL-P-2.0
+Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,
 Motor driver,Hailege DRV8871 motor driver board,2,TODO,Other,new (replaces MOSFETs),,one per pump
-Battery holder,8x AA battery holder,1,TODO,Other,same,,
-Batteries,AA rechargeable NiMH,8,TODO,Other,same,,
-Filter,Sylphium filter – type TODO,1,Sylphium,Other,changed (was Sterivex),,
-TODO,"Screws, nuts, inserts, magnets, tubing, connectors",,,,,,compare with upstream/sase-v3c/docs/bom.csv
+Battery holder,8x AA battery holder,1,Amazon https://www.amazon.de/Goobay-81218-Batteriehalter-Mignon-29-5mm/dp/B06XYZ8FGL/,Other,same,,
+Batteries,AA rechargeable NiMH,8,your favorite batteries shop,Other,same,,
+Filter,Sylphium filter – type 0.45µm,1,Sylphium,Other,changed (was Sterivex),,
+Screws, M3 length 6 mm, 6, your favorite screw provider,stainless steel, changed,, to fix electronics
+Screws, M3 length 20 mm, 6, your favorite screw provider,stainless steel, changed,, to fix Lid and Chassis
+Nuts, M3, 8, your favorite screw provider, stainless steel,changed,, to fix Lid 2 per screw to counter screw
+Washers, inner diameter 3mm, 8, your favorite screw provider, stainless steel,changed,, to fix Lid
+Screws, M3 length 10 mm, 8,your favorite screw provider,stainless steel, changed,, to fix motor sleeves to Lid
+Sheet metal screws, 2.7 mm length 9.7 mm, 3,your favorite screw provider,stainless steel, changed,, to fix battery lid
+Cable connectors, luster terminal 2x2, 2,your favorite electronics provider,plastic / metal, changed,, connect switch / motors / OSBK
+Jumper Cables, diameter 1mm - female to female, 2,your favorite electronics provider,, changed,, cut in 2 - connect OSBK / driver boards
+Tubing, iD 3.2mm - oD 6.4mm, 1 m, silicone or similar,tube-store,,cut in pieces as needed
+Luer-lock connector female, for tube 3.2 mm, 4,,tube-store,,to connect filters and optional urinebags
+Straight tube Connector, for tube 3.2 mm, 2,,tube-store,,to connect tube and pumps
+E-90FL 2-Part Epoxy,,,,,,to glue End Caps and Magnets
+Magnet, D=8mm h=3mm,8,magnet-store,Neodym,same,,to connect Filter Holder Base and Lid 
+OPTIONAL: Luer-lock connector male, for tube 3.2 mm, 2,,tube-store,,to connect optional urinebags
+OPTIONAL: Urinebag / drainbag,Urine Bag Non-Sterile 1.5 L with Drain Anti-Reflux Valve,2,,bbraun urimed e.g.,,new,to collect and measure filtered water
+OPTIONAL: Multi-Purpose Synthetic Grease,,,,,,
