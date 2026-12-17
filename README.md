@@ -11,8 +11,8 @@ A low-cost, autonomous, submersible water sampler that filters a set volume of w
 
 | | Use it if … | Status |
 |---|---|---|
-| **[Blue Robotics version](hardware/bluerobotics/)** – Blue Robotics enclosure, OSBK electronics | <you want the current recommended design> | <recommended / field-tested?> |
-| **[SASe V2](hardware/sase-v2/)** – adapted SASe | <you want to stay close to the original SASe> | <superseded / prototype?> |
+| **[Blue Robotics version](hardware/bluerobotics/)** – Blue Robotics enclosure, OSBK electronics | you want a more robust and commercially available solution | prototype |
+| **[SASe V2](hardware/sase-v2/)** – adapted SASe | you want to stay close to the original SASe, but with metric screws and a revised design | prototype |
 | **[Original SASe V3c](upstream/sase-v3c/)** | you want the unmodified upstream design for comparison | upstream, unchanged |
 
 A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)**. The history of changes is in **[CHANGELOG.md](CHANGELOG.md)**.
@@ -23,10 +23,13 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 
 **Why two versions?** SASe V2 stays close to SASe with 3D-printed end caps and lid. In our builds these printed, glued housing parts leaked and were the main source of uncertainty, so the Blue Robotics version moved to an off-the-shelf Blue Robotics enclosure. The printed housing could in principle be made watertight with a revised design (e.g. sealing surfaces, O-ring grooves, print process); see [TODO.md](TODO.md) if you want to take this on.
 
-<3–6 bullet points, the most important changes only, each with one line on *why*.>
+- Rebuilt housing parts (lid, fixed and flanged end cap, battery housing and lid) with corrected dimensions, because original SASe parts were only available as STL meshes and had no native CAD source (before v4.0). All parts are now available as STEP files (neutral exchange format) and native Fusion 360 files.
+- All Screws were changed to metric M3 or M4, because the original SASe used a mix of imperial and metric screws.
+- Switched to OSBK-Microcontroller (m2 mainboard v2.0) with two Hailege DRV8871 motor drivers, because the original SASe used a Teensy 3.5 with a custom PCB, which were not available and the connection with OSBK was a PrimePrevention Project requirement.
+   - The Controller is actually quite exchangeable. You basically need a microcontroller that counts the seconds to run the pumps for a certain time and sends a signal to the H-Bridges to run the motors.
+- Inner Chassis was rebuilt to fit the new electronics and battery holder, because the original SASe chassis was designed for the SASe electronics and battery holder.
+- Urine bag to collect water from the filter, to make sure that the correct amount of water is collected.
 
-- **TODO:** e.g. "Housing redesigned for FDM printing instead of SLA resin, because …"
-- **TODO:** e.g. "Different microcontroller / pump / filter holder …"
 
 ## Quick start
 
