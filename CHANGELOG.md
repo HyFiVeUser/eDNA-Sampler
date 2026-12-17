@@ -13,6 +13,7 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 - Second pump: back to one sampling pump (batteries could not support two). Preservation stays manual (purity concerns with an integrated preservative system)
 ### Added 2026-12-17
 - Original Blue Robotics models (acrylic tubes 150–400 mm, O-ring flange, blank end cap, clamp) in `hardware/bluerobotics/cad/bluerobotics_original/` as fallback if the enclosure is not bought from Blue Robotics
+- Manufacturer models of pump head (Williamson 100 series), motor (Pololu 25D 34:1) and switch (Blu-Sub M10) in `hardware/bluerobotics/cad/vendor_parts/`
 ### Known issues
 - Filter mount not designed yet (see TODO.md)
 
@@ -28,6 +29,7 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 - M10 rotary on/off switch
 - Electronics: OSBK m2 + i2 (v2.0, AWI) with two Hailege DRV8871 motor drivers instead of the SASe board / Teensy 3.5
 - Power: 8× AA battery holder (as SASe) in the redesigned battery housing
+- 2026-12-17: manufacturer models of pump head (Williamson 100 series), motor (Pololu 25D 34:1) and switch (Blu-Sub M10) in `hardware/sase-v2/cad/vendor_parts/`
 ### Known issues
 - Printed/glued housing parts (end caps, lid) leaked – main reason for moving to the Blue Robotics version
 - 8× AA batteries last only 1–2 double samples
