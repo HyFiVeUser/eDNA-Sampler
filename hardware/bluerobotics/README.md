@@ -42,7 +42,7 @@ Print settings: **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no in
 | `BR-100416_RevC` | O-ring flange, 3" series | Blue Robotics | 2? |
 | `WTE3-M-END-CAP-R1` | Blank end cap, 3" series | Blue Robotics | 2 (one closes the tube, one is machined into `br_end_cap_pump`) |
 | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum` | M10 rotary on/off switch | TODO (Blue Robotics?) | 1 |
-| `25d-metal-gearmotor-34-47` | 25D metal gearmotor 34:1 with encoder | Pololu | 1 |
+| `25d-metal-gearmotor-34-47` | 25D metal gearmotor 34:1 without encoder (firmware does not read an encoder) | Pololu | 1 |
 | `100_series_pump_head_only` | 100-series peristaltic pump head | Williamson | 1 |
 | `battery_pack` (`battery_pack_12x`) | 12-cell battery pack – cell type? | TODO | 1 |
 | `X_ring_compressed` | shaft X-ring | – | 1 |
