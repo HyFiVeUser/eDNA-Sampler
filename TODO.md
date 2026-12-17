@@ -4,6 +4,7 @@ Open work before the repository is published. Tick items off as they are done.
 
 ## Design
 - [ ] **Blue Robotics: design the filter mount** (Sterivex/Sylphium holder, tubing, check valves) – not in the CAD assembly yet
+    - Optional: Use the existing SASe V2 filter holder as a starting point (see `sase_filter_holder_base` + `sase_filter_holder_lid` in `hardware/sase-v2/cad/step/`), and mount these to a bluerobotics Clamp (see `hardware/bluerobotics/cad/bluerobotics_original/clamp/BR-102678-003_RevC.STEP`).
 - [x] SASe V2: decide which of the two `sase_chassis` files is current (Fusion file version 2 is in the assembly; lid checked)
 
 - [ ] Optional / for contributors: revise SASe V2 printed housing parts so they are watertight (sealing surfaces, O-ring grooves, print process)
@@ -21,7 +22,7 @@ Open work before the repository is published. Tick items off as they are done.
 - [x] Blue Robotics: `br_end_cap_pump` = aluminium, machined from Blue Robotics blank end cap
 - [x] SASe V2: two 34:1 motors
 - [x] Blue Robotics: machining drawing for `br_end_cap_pump` (rev. 2)
-- [ ] Fill remaining TODO rows in both `bom.csv` (screws, tubing, connectors, sources, prices)
+- [ ] Fill remaining TODO rows in both `bom.csv` (screws, tubing, connectors, sources, prices) – in progress
 - [ ] `docs/comparison.md`: fill remaining TODO cells
 - [ ] Blue Robotics: document the manual preservation procedure (product, volume, timing)
 - [ ] Blue Robotics: wiring diagram OSBK ↔ DRV8871 ↔ motor, battery, switch
