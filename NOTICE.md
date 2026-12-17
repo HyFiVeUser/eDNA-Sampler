@@ -25,6 +25,12 @@ The assembly files `hardware/*/cad/step/Assembly_*.step` and the Fusion 360 arch
 (Blue Robotics, Pololu, Williamson, M10 switch) for reference only. They remain the property of their manufacturers and are
 not covered by this repository's license.
 
+`hardware/bluerobotics/cad/bluerobotics_original/` holds unmodified original models of Blue Robotics 3" enclosure parts
+(acrylic tube, O-ring flange, blank end cap, clamp) as a fallback for building the enclosure without buying it.
+© Blue Robotics. The original watertight enclosure designs (flange, tube, blank end cap) were released by Blue Robotics under
+CC BY 4.0 (https://discuss.bluerobotics.com/t/our-original-watertight-enclosure-designs-are-now-open-source/12606);
+other parts in that folder remain the property of Blue Robotics. Not covered by this repository's license.
+
 ## Note on licenses
 
 The Mendeley Data record states CC BY 4.0. The specifications table of the HardwareX article names
