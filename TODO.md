@@ -30,5 +30,6 @@ Open work before the repository is published. Tick items off as they are done.
 - [ ] Software guide (`docs/software_guide.md`): OSBK app steps with screenshots, test SD-card way, check TODOs on hardware
 - [ ] Find the cause of ~1 V at the interface board outputs (seen 2026-08)
 - [ ] Field/lab test results (depth, volume accuracy, deployments)
-- [ ] Project name, authors, contact; fill `CITATION.cff`
+- [x] Project name, authors; `CITATION.cff` filled
+- [ ] Contact (e-mail) and optional ORCID iDs of the authors
 - [x] Replace `LICENSE` placeholder with full CC BY-SA 4.0 text

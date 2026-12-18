@@ -1,8 +1,7 @@
-# <PROJECT NAME> – an eDNA sampler based on SASe
+# PrimePrevention – an eDNA sampler based on SASe
 
 > **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
 
-<One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
 A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
 
 <p align="center">
@@ -66,7 +65,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 │   └── bluerobotics/
 │       ├── README.md    ← build notes for this version
 │       ├── bom.csv      ← bill of materials
-│       ├── cad/native/  ← source files (<CAD tool>)
+│       ├── cad/native/  ← source files (Fusion 360)
 │       ├── cad/step/    ← neutral exchange format, open in any CAD tool
 │       ├── print/stl/   ← ready-to-print meshes
 │       ├── laser/dxf/   ← 2D cut files

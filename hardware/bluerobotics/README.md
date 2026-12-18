@@ -9,7 +9,7 @@
 
 <img src="images/photos/br_built.jpg" alt="Blue Robotics version as built" width="400">
 
-**Status:** <prototype / field-tested / recommended>
+**Status:** prototype
 **Based on:** SASe V3c (and SASe V2?)
 **Key idea:** replaces the SASe PVC/epoxy housing with an off-the-shelf Blue Robotics watertight enclosure (3" series, acrylic tube, O-ring flanges). One pump head sits outside on a custom end cap; motor, electronics and battery are inside on a rail-and-tray frame. Electronics are based on the open-source **OSBK** modules from AWI instead of the SASe Teensy board. Preservation is done **manually after retrieval**, not in the device (see below).
 
