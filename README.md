@@ -42,7 +42,6 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 2. Order the parts from the version's `bom.csv`.
 3. Print / cut the parts:
    - 3D prints: `print/stl/` (print settings in the version's README)
-   - Laser-cut parts: `laser/dxf/`
    - Editable CAD: `cad/step/` (neutral STEP), native files in `cad/native/`
 4. Build following `hardware/<version>/README.md` (and, where unchanged, the original [build instructions](upstream/sase-v3c/docs/BuildInstructions.pdf)).
 5. Set the pumping time and load the code onto the OSBK module as described in the **[software guide](docs/software_guide.md)** (firmware in [`firmware/`](firmware/)); otherwise follow the original [operation instructions](upstream/sase-v3c/docs/OperationInstructions.pdf).
@@ -68,7 +67,6 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 │       ├── cad/native/  ← source files (Fusion 360)
 │       ├── cad/step/    ← neutral exchange format, open in any CAD tool
 │       ├── print/stl/   ← ready-to-print meshes
-│       ├── laser/dxf/   ← 2D cut files
 │       ├── electronics/ ← PCB/Gerber/wiring, if changed
 │       └── images/
 ├── firmware/

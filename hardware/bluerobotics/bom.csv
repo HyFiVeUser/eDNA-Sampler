@@ -15,7 +15,7 @@ On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collec
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,License CERN-OHL-P-2.0
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
 Motor driver,Hailege DRV8871 motor driver board,1,https://www.amazon.de/Hailege-DRV8871-Breakout-H-Bridge-6-5V-45V/dp/B0CJY3K2N3,Other,one instead of two,,
-Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (replaces 8x AA and holder),,"No BMS provided; a separate charger for 4S Li-ion (16.8 V) is needed, charge outside the sampler; see electronics/battery.md"
+Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (replaces 8x AA and holder),,"No BMS provided; a separate charger for 4S Li-ion (16.8 V) is needed, charge outside the sampler; we used an old Blue Robotics lithium charger (H6 PRO probably suitable, untested); see electronics/battery.md"
 Filter,Sylphium filter – type 0.45µm,1,Sylphium,Other,same,,filter mount not designed yet (see TODO.md)
 Screws,M3 length 8 mm – socket head cap screw (ISO 4762 / DIN 912),5,your favorite screw provider,stainless steel,changed,,
 Sheet metal screws,2.9 mm length 10.5 mm,16,your favorite screw provider,stainless steel,changed,,
