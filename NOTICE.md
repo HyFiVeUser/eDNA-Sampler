@@ -45,7 +45,7 @@ The original authors are not affiliated with and do not endorse this project.
 ## Illustration
 
 `docs/images/edna_sampling_illustration.png` (fisher lowering the eDNA sampler from a boat):
-© Anne-Marie Schütz, Thünen Institute of Baltic Sea Fisheries.
+© Anne-Marie Schütz, Thünen Institute of Baltic Sea Fisheries. Licensed under CC BY-SA 4.0 like the rest of this repository.
 
 ## Other open-source components used (not modified, referenced only)
 
