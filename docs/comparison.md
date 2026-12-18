@@ -20,7 +20,7 @@
 | Microcontroller | Teensy 3.5 | OSBK m2 mainboard v2.0 (AWI) | OSBK m2 mainboard v2.0 (AWI) |
 | User interface | 0.96" OLED + IR remote; reed switch (magnet) | + M10 rotary on/off switch | TODO |
 | Data logging | microSD card (SdFat) | TODO | TODO |
-| Power | 8× AA NiMH (12 V + 6 V tap) | 8× AA holder in `sase_chassis` | 12-cell pack, TODO chemistry/voltage |
+| Power | 8× AA NiMH (12 V + 6 V tap) | 8× AA holder in `sase_chassis` | Li-ion 4S3P, 12× Samsung INR18650-35E (14.4 V, approx. 10 Ah) |
 | PCB | Custom 2-layer, 64.2 × 64.2 mm (SASeBoard15) | OSBK m2 + i2 v2.0; 2× Hailege DRV8871 motor driver | OSBK m2 + i2 v2.0; Hailege DRV8871 motor driver board |
 | Firmware | SASeV3c (Arduino/Teensyduino); upstream SASeV4 (2024) ports it to Teensy 4.1, see `upstream/sase-v3c/README.md` | TODO | TODO |
 | Approx. material cost | see `upstream/sase-v3c/docs/bom.csv` (USD, 2021) | TODO | TODO |
