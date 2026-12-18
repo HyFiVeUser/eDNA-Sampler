@@ -1,23 +1,15 @@
 # Vendor models (purchased parts)
 
-Original 3D models of the purchased parts used in this version, as downloaded from the manufacturers.
-They are included so the assembly can be rebuilt and checked in any CAD tool without the Fusion 360 archive.
-Files are **unchanged** (original file names); only the Pololu zip archive was unpacked and the variant that is used was kept.
+The 3D models of the purchased parts are **not stored in this repository**: they remain the property of their manufacturers.
+Download them from the manufacturers' websites:
 
-| Folder | Part | File | Manufacturer | Qty in this version |
-|---|---|---|---|---|
-| [`pump/`](pump/) | 100-series peristaltic pump head | `100_series_pump_head_only.STEP` | Williamson | 1 |
-| [`motor/`](motor/) | 25D metal gearmotor 34:1 **without encoder** | `25d-metal-gearmotor-34-47.step` | Pololu | 1 |
-| [`switch/`](switch/) | M10 rotary on/off switch, aluminium | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP` | Blu-Sub | 1 |
+| Part | Manufacturer | Download (official) | File to use | Product page | Qty in this version |
+|---|---|---|---|---|---|
+| 100-series peristaltic pump head | Williamson | [100_series_pump_head_only.zip](https://www.wmcpumps.com/user/cadfiles/100_series_pump_head_only.zip) (STEP, zipped) | `100_series_pump_head_only.STEP` | [wmcpumps.com – 100 series](https://www.wmcpumps.com/100-series-micro-peristaltic-pump) („100 Series Cad Files“) | 1 |
+| 25D metal gearmotor 34:1, **without encoder** | Pololu | [25d-gearmotor-3d-models.zip](https://www.pololu.com/file/0J1113/25d-gearmotor-3d-models.zip) (STEP, all 25D variants) | `25d-metal-gearmotor-34-47.step` | [pololu.com – 25D gearmotor, resources](https://www.pololu.com/product/3204/resources) | 1 |
+| M10 rotary on/off switch, aluminium | Blu-Sub | [Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP](https://blu-sub.com/cdn/shop/files/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP) | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP` | [blu-sub.com – M10 rotary switch](https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch) | 1 |
 
 Notes:
-- Pololu's model `25d-metal-gearmotor-34-47` covers the 34:1 and 47:1 gear ratios (same outer geometry).
-  Models of the other ratios and of the encoder versions are available from Pololu (25D gearmotor product pages) and are not included.
-- The same three files are also in [`../../../sase-v2/cad/vendor_parts/`](../../../sase-v2/cad/vendor_parts/).
-- Units: TODO check (STEP files carry their own units; normally mm).
-
-## License
-
-These models remain the property of their manufacturers (Williamson, Pololu, Blu-Sub). They are provided for reference
-only and are **not** covered by this repository's CC BY-SA 4.0 license. The manufacturers are not affiliated with and do not
-endorse this project.
+- Pololu's zip holds 12 models (all gear ratios, with and without encoder); `25d-metal-gearmotor-34-47.step` covers 34:1 and 47:1.
+- The models are also embedded in the assembly (`../step/*_assembly.step`, `../native/*.f3z`) for reference.
+- Links checked 2026-12-18. The same list for the other version: [`../../../sase-v2/cad/vendor_parts/`](../../../sase-v2/cad/vendor_parts/).

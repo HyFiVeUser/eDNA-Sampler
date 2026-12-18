@@ -8,10 +8,10 @@ Battery Holder Bar,Custom,3,3D printed (powder bed),Nylon (solid),new,br_retaine
 Acrylic Tube,"Blue Robotics acrylic tube, 3"" series, 240 mm (BR-102649-240)",1,Blue Robotics,Acrylic,new,,
 O-Ring Flange,"Blue Robotics O-ring flange, 3"" series (BR-100416)",2,Blue Robotics,Aluminium?,new,,
 Blank End Cap,"Blue Robotics end cap, 3"" series (WTE3-M-END-CAP-R1)",2,Blue Robotics,Aluminium,new,,one closes the tube; one is the stock for the Pump End Cap
-Pump,Williamson 100-series peristaltic pump head,1,Williamson,Other,one instead of two,cad/vendor_parts/pump/100_series_pump_head_only.STEP,
-Motor,Pololu 25D metal gearmotor 34:1 without encoder,1,Pololu,Other,one instead of two,cad/vendor_parts/motor/25d-metal-gearmotor-34-47.step,
+Pump,Williamson 100-series peristaltic pump head,1,Williamson,Other,one instead of two,https://www.wmcpumps.com/user/cadfiles/100_series_pump_head_only.zip,
+Motor,Pololu 25D metal gearmotor 34:1 without encoder,1,Pololu,Other,one instead of two,https://www.pololu.com/file/0J1113/25d-gearmotor-3d-models.zip (25d-metal-gearmotor-34-47.step),
 Motor shaft X-Ring,AS568-007 X-ring,1,TODO,Nitrile,same,,
-On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,same,cad/vendor_parts/switch/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP,
+On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,same,https://blu-sub.com/cdn/shop/files/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP,
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,CERN-OHL-P-2.0
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
 Motor driver,Hailege DRV8871 motor driver board,1,TODO,Other,one instead of two,,
