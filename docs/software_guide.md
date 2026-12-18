@@ -104,7 +104,11 @@ firmware is updated. Since fw-main v0.3.0 the default environment is `esp32s3rel
 
 ### Step 4 – upload to the interface board
 
-In a terminal in the `fw-interface` folder:
+The upload script is part of **`fw-interface`**, not `fw-main`: `fw-interface/tools/upload_firmware.py`
+(in this repository: [`firmware/osbk/fw-interface/tools/upload_firmware.py`](../firmware/osbk/fw-interface/tools/upload_firmware.py)).
+`fw-main` is only used for the mainboard (serial monitor, `dev_mode`, flashing the mainboard).
+
+Open a terminal **in the `fw-interface` folder** (not in `fw-main`) and run:
 
 ```
 python tools/upload_firmware.py
@@ -128,6 +132,7 @@ python tools/upload_firmware.py
 
 | Problem | What to check |
 |---|---|
+| `upload_firmware.py` not found | It is in `fw-interface/tools/`, not in `fw-main`. Run it from the `fw-interface` folder. |
 | Upload stops at once / no connection | Close **every** serial monitor (also on the mainboard). Mainboard powered and in `dev_mode`? Give the port with `--port`. |
 | Interface board shows up as a USB drive | MicroPython is missing. Install the image (below), then write the board ID, then upload again. |
 | Board keeps resetting / USB drive disappears while flashing | The mainboard resets the interface board: switch on `dev_mode`, or hold *Reset MCU* on the mainboard. |
