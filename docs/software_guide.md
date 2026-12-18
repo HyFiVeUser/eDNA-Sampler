@@ -72,7 +72,7 @@ interface board by itself, over the same serial link the app uses:
 - `fw-interface/src/mmcu_uart.py` (`UART_HEADER_SENSOR_CODE`): the interface board writes the files to `Sensorfolder/`.
 
 So `config.json` must be on the card too (`.py` files alone start no transfer), and `sensor_lib.py` must be listed in
-`pythonFileNames`. Note that a new configuration also clears the measurements stored for the old one.
+`pythonFileNames`. After new sensor code is sent, the mainboard archives the measurements stored so far on the SD card and starts a new set (`ARCHIVE_INSTEAD_OF_DELETE_FILES = true` in `fw-main/src/storage/sd_measurement_storage.h`).
 
 - **TODO:** test this way with the eDNA sampler (so far only checked in the code).
 
