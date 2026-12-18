@@ -45,10 +45,12 @@ round trays (`br_tray_battery`), held by three battery retainers (`br_retainer_b
   any connector suitable for the current can be used, as long as pack and electronics match.
 - **Charging:** the pack is **not charged inside the sampler**. Take it out of the housing and charge it
   outside, only with a charger for 4S Li-ion (16.8 V).
+- **No BMS:** the pack has no battery management system (BMS) built in. A separate charger is needed
+  (not part of the BOM); use one that balances and protects 4S Li-ion packs.
 
 ## Open points (TODO)
 
-- [ ] Does the pack have a BMS / protection circuit (over-discharge, over-current, balancing)? Which one?
+- [x] BMS: none provided (separate charger needed)
 - [ ] Wire gauge of the pack leads
 - [ ] Charger model used
 - [ ] Name of the specialist company (optional)
