@@ -9,6 +9,7 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 - Custom `br_end_cap_pump` (aluminium, machined from Blue Robotics blank end cap WTE3-M-END-CAP-R1) carries pump head, motor and switch; inner rail-and-tray frame (rails 115 mm)
 - Electronics: unchanged from SASe V2 (OSBK m2 + i2), but only one DRV8871 driver since there is one pump
 - Power: Li-ion pack 4S3P (12× Samsung INR18650-35E, 14.4 V nominal, approx. 10 Ah), assembled by a specialist company, instead of 8× AA
+- Printed inner parts (motor sleeve, rails, trays, battery retainers) in PLA or ASA (FDM) instead of nylon powder bed; far fewer screws (5× M3 × 8 mm, 16× sheet metal screws 2.9 × 10.5 mm)
 ### Removed
 - Second pump: back to one sampling pump (batteries could not support two). Preservation stays manual (purity concerns with an integrated preservative system)
 ### Added 2026-12-17

@@ -10,7 +10,7 @@
 | Purpose / use case | Autonomous subsurface eDNA sampling, programmable volume and timing | TODO | TODO |
 | Housing | 3" ID Schedule 40 PVC pipe (4.25" long), 3D-printed end caps, acrylic window, O-ring sealed lid | SASe end caps and lid redrawn with corrected dimensions, clear acrylic tube (ASSUMPTION) | Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) + custom pump end cap |
 | Max. depth (tested) | <see paper> | TODO | TODO |
-| Printing process / material | SLA (Formlabs Form 2), standard black resin, 0.1 mm layers | Nylon, powder bed (SLS/MJF), fully solid | Nylon, powder bed, fully solid; pump end cap machined aluminium |
+| Printing process / material | SLA (Formlabs Form 2), standard black resin, 0.1 mm layers | Nylon, powder bed (SLS/MJF), fully solid | FDM, PLA (ASA possible), inside the enclosure; pump end cap machined aluminium |
 | Filter | Sterivex 0.22 µm, luer lock (SVGVL10RC) with check valves | external Sylphium filter holder (ASSUMPTION) | TODO – filter mount not designed yet |
 | Sample pump | Williamson 100-series peristaltic pump, 34:1 Pololu gearmotor with encoder | **2×** Williamson + Pololu 34:1 (two parallel samples) | Williamson 100-series pump head outside on end cap, Pololu 25D 34:1 gearmotor |
 | Preservative delivery | 10 mL syringe + second peristaltic pump, 99:1 Pololu gearmotor | **removed** – manual preservation after retrieval | **removed** – preserved manually after retrieval (purity concerns) |

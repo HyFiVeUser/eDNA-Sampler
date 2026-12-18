@@ -32,7 +32,9 @@ Whole assembly: [`cad/step/br_assembly.step`](cad/step/br_assembly.step) (includ
 | Electronics tray | [br_tray_electronics.step](cad/step/br_tray_electronics.step) | [br_tray_electronics.stl](print/stl/br_tray_electronics.stl) | 1 | 68 × 12 × 62 | Circuit housing + face plate | carries the OSBK boards |
 | Battery retainer | [br_retainer_battery.step](cad/step/br_retainer_battery.step) | [br_retainer_battery.stl](print/stl/br_retainer_battery.stl) | 3 | 7 × 82 × 3.5 | Battery housing + cover | |
 
-Print settings: **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no infill)** so the parts are watertight.
+Print settings: **FDM in PLA (ASA also possible)**. All printed parts sit inside the Blue Robotics enclosure, so they do not need to be watertight. The pump end cap is not printed but machined from aluminium (see above).
+
+Screws: mainly 5× M3 × 8 mm socket head cap screws and 16× sheet metal screws 2.9 × 10.5 mm. Screws and O-rings supplied with the pump head or the Blue Robotics parts are not listed in [`bom.csv`](bom.csv).
 
 ### Purchased parts (vendor models in the assembly)
 
