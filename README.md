@@ -9,7 +9,7 @@ A low-cost, autonomous, submersible water sampler that filters a set volume of w
    <img src="docs/images/edna_sampling_illustration.png" alt="Illustration: a fisher lowers the eDNA sampler on a line from a boat; DNA fragments in the water are shown magnified" width="600">
 </p>
 
-*Use case: the sampler is lowered on a line from a boat and filters seawater; the filter collects environmental DNA (eDNA) shed by organisms in the water.*
+*Use case: the sampler is lowered on a line from a boat and filters seawater; the filter collects environmental DNA (eDNA) shed by organisms in the water. Illustration: Anne-Marie Schütz, Thünen Institute of Baltic Sea Fisheries.*
 
 ![Blue Robotics assembly](hardware/bluerobotics/images/br_assembly.png)
 

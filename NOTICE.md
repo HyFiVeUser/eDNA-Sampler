@@ -42,6 +42,11 @@ released under CC BY-SA 4.0 (which satisfies CC BY 4.0 and is itself a ShareAlik
 
 The original authors are not affiliated with and do not endorse this project.
 
+## Illustration
+
+`docs/images/edna_sampling_illustration.png` (fisher lowering the eDNA sampler from a boat):
+© Anne-Marie Schütz, Thünen Institute of Baltic Sea Fisheries.
+
 ## Other open-source components used (not modified, referenced only)
 
 - **OSBK – Open Source Building Kit** (modules m2 and i2), Alfred-Wegener-Institut / Helmholtz Innovation Platform SOOP,
