@@ -9,12 +9,12 @@
 |---|---|---|---|
 | Purpose / use case | Autonomous subsurface eDNA sampling, programmable volume and timing | TODO | TODO |
 | Housing | 3" ID Schedule 40 PVC pipe (4.25" long), 3D-printed end caps, acrylic window, O-ring sealed lid | SASe end caps and lid redrawn with corrected dimensions, clear acrylic tube (ASSUMPTION) | Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) + custom pump end cap |
-| Max. depth (tested) | <see paper> | TODO | TODO |
+| Max. depth (tested) | see paper | not tested (prototype leaked) | not tested yet (not fully assembled) |
 | Printing process / material | SLA (Formlabs Form 2), standard black resin, 0.1 mm layers | Nylon, powder bed (SLS/MJF), fully solid | FDM, PLA (ASA possible), inside the enclosure; pump end cap machined aluminium |
 | Filter | Sterivex 0.22 µm, luer lock (SVGVL10RC) with check valves | external Sylphium filter holder (ASSUMPTION) | TODO – filter mount not designed yet |
 | Sample pump | Williamson 100-series peristaltic pump, 34:1 Pololu gearmotor with encoder | **2×** Williamson + Pololu 34:1 (two parallel samples) | Williamson 100-series pump head outside on end cap, Pololu 25D 34:1 gearmotor |
 | Preservative delivery | 10 mL syringe + second peristaltic pump, 99:1 Pololu gearmotor | **removed** – manual preservation after retrieval | **removed** – preserved manually after retrieval (purity concerns) |
-| Preservative | DNAGard (discontinued); alternative Zymo DNA/RNA Shield | TODO | manual, product TODO |
+| Preservative | DNAGard (discontinued); alternative Zymo DNA/RNA Shield | manual, separate Sylphium buffer syringe | manual, separate Sylphium buffer syringe |
 | Max. sample volume | 2000 mL (firmware limit V3c) | TODO | TODO |
 | Number of samples per deployment | 1 cartridge | 2 (in parallel); batteries last 1–2 double samples | 1 |
 | Microcontroller | Teensy 3.5 | OSBK m2 mainboard v2.0 (AWI) | OSBK m2 mainboard v2.0 (AWI) |
@@ -46,5 +46,5 @@
 
 | Test | SASe (paper) | SASe V2 | Blue Robotics |
 |---|---|---|---|
-| TODO e.g. leak test depth | | | |
-| TODO e.g. volume accuracy | | | |
+| Depth / leak test | see paper | not done (prototype leaked) | not done yet |
+| Deployments | see paper | sampling from a bucket | – |

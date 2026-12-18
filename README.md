@@ -1,8 +1,7 @@
-# <PROJECT NAME> – an eDNA sampler based on SASe
+# PrimePrevention – an eDNA sampler based on SASe
 
 > **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
 
-<One-sentence pitch: what the device does, for whom, and what is new compared to SASe.>
 A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
 
 <p align="center">
@@ -40,10 +39,9 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ## Quick start
 
 1. Pick a version (table above) and open its folder, e.g. [`hardware/bluerobotics/`](hardware/bluerobotics/).
-2. Order the parts from the version's `bom.csv`.
+2. Order the parts from the version's `bom.csv`. Shops and suppliers named there are only examples: buy standard parts (screws, O-/X-rings, tubing, connectors, batteries) locally or from a national supplier.
 3. Print / cut the parts:
    - 3D prints: `print/stl/` (print settings in the version's README)
-   - Laser-cut parts: `laser/dxf/`
    - Editable CAD: `cad/step/` (neutral STEP), native files in `cad/native/`
 4. Build following `hardware/<version>/README.md` (and, where unchanged, the original [build instructions](upstream/sase-v3c/docs/BuildInstructions.pdf)).
 5. Set the pumping time and load the code onto the OSBK module as described in the **[software guide](docs/software_guide.md)** (firmware in [`firmware/`](firmware/)); otherwise follow the original [operation instructions](upstream/sase-v3c/docs/OperationInstructions.pdf).
@@ -60,16 +58,16 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ├── docs/
 │   ├── comparison.md    ← SASe vs. SASe V2 vs. Blue Robotics, side by side
 │   ├── software_guide.md ← set the pumping time, upload code to the OSBK module
+│   ├── datasheets.md    ← links to datasheets/schematics of purchased parts, wiring
 │   └── images/
 ├── hardware/
 │   ├── sase-v2/         ← SASe V2, same layout as bluerobotics/
 │   └── bluerobotics/
 │       ├── README.md    ← build notes for this version
 │       ├── bom.csv      ← bill of materials
-│       ├── cad/native/  ← source files (<CAD tool>)
+│       ├── cad/native/  ← source files (Fusion 360)
 │       ├── cad/step/    ← neutral exchange format, open in any CAD tool
 │       ├── print/stl/   ← ready-to-print meshes
-│       ├── laser/dxf/   ← 2D cut files
 │       ├── electronics/ ← PCB/Gerber/wiring, if changed
 │       └── images/
 ├── firmware/

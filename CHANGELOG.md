@@ -3,13 +3,19 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Hardware versions are named `sase-v2` and `bluerobotics`;
 Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of each version.
 
+## [docs] Documentation (both versions) – 2026-12-18
+### Added
+- `docs/datasheets.md`: links to manufacturer datasheets and schematics (OSBK, TI DRV8871, Pololu 25D, Williamson 100, Sylphium) and basic wiring
+- Sylphium buffer syringe (manual preservation) and Sylphium links in both `bom.csv`
+- Test status: no depth tests yet; SASe V2 used for sampling from a bucket
+
 ## [firmware] Firmware (both versions) – 2026-12-18
 ### Added
 - OSBK firmware snapshot, unmodified, BSD-3-Clause: `firmware/osbk/fw-main` (mainboard m2) and `firmware/osbk/fw-interface` (interface board i2)
 - Our pump program and module configuration in `firmware/Sensorfolder/` (motor 1 runs 40 min, starting 5 s after start-up; motor 2 not used)
 - Software guide `docs/software_guide.md` (draft): setting the pumping time via OSBK app, SD card or USB upload
 
-## [bluerobotics] Blue Robotics version – <YYYY-MM-DD>
+## [bluerobotics] Blue Robotics version – 2026-12-18
 ### Changed (compared to SASe V2)
 - Housing (because the printed SASe V2 housing leaked): Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) instead of printed end caps and glued tube
 - Custom `br_end_cap_pump` (aluminium, machined from Blue Robotics blank end cap WTE3-M-END-CAP-R1) carries pump head, motor and switch; inner rail-and-tray frame (rails 115 mm)
@@ -24,7 +30,7 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 ### Known issues
 - Filter mount not designed yet (see TODO.md)
 
-## [sase-v2] SASe V2 (adapted SASe; not to be confused with the original SASe versions) – <YYYY-MM-DD>
+## [sase-v2] SASe V2 (adapted SASe; not to be confused with the original SASe versions) – 2026-12-18
 ### Changed (compared to SASe V3c)
 - Lid, fixed and flanged end cap redrawn with corrected dimensions
 - Acrylic tube instead of 3" PVC pipe

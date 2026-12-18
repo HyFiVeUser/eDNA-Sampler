@@ -9,7 +9,7 @@
 
 <img src="images/photos/br_built.jpg" alt="Blue Robotics version as built" width="400">
 
-**Status:** <prototype / field-tested / recommended>
+**Status:** prototype
 **Based on:** SASe V3c (and SASe V2?)
 **Key idea:** replaces the SASe PVC/epoxy housing with an off-the-shelf Blue Robotics watertight enclosure (3" series, acrylic tube, O-ring flanges). One pump head sits outside on a custom end cap; motor, electronics and battery are inside on a rail-and-tray frame. Electronics are based on the open-source **OSBK** modules from AWI instead of the SASe Teensy board. Preservation is done **manually after retrieval**, not in the device (see below).
 
@@ -49,7 +49,7 @@ Screws: mainly 5× M3 × 8 mm socket head cap screws and 16× sheet metal screws
 | `battery_pack` (`battery_pack_12x`) | Li-ion pack 4S3P, 12× Samsung INR18650-35E, 14.4 V nominal, approx. 10 Ah – see [electronics/battery.md](electronics/battery.md) | cells: NKON; pack assembled by a specialist company | 1 |
 | `X_ring_compressed` | shaft X-ring | – | 1 |
 
-> Download links to the vendor models of pump head, motor and switch: [`cad/vendor_parts/`](cad/vendor_parts/). **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv).
+> Download links to the vendor models of pump head, motor and switch: [`cad/vendor_parts/`](cad/vendor_parts/). **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv). Shops and suppliers named there are only examples: buy standard parts (screws, O-/X-rings, tubing, connectors, batteries) locally or from a national supplier.
 
 ## Electronics
 
@@ -64,7 +64,7 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 
 ## Design decisions
 
-- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval, because of concerns about contamination/purity when the preservative system is integrated.
+- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval with a separate Sylphium buffer syringe (as in SASe V2), because of concerns about contamination/purity when the preservative system is integrated.
 - **One pump instead of two.** SASe V2 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. The Blue Robotics version goes back to one pump with a larger 12-cell Li-ion pack (4S3P, Samsung INR18650-35E, see [electronics/battery.md](electronics/battery.md)).
 - **Off-the-shelf enclosure** (Blue Robotics) instead of a glued PVC/SLA housing. TODO: one sentence on why (depth rating, reusability, no epoxy?).
 
@@ -72,8 +72,8 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 
 See [TODO.md](../../TODO.md). Blue Robotics-specific:
 - Filter mount (Sterivex holder, tubing, check valves) is not designed yet.
-- Battery pack: charger model (no BMS provided; see [electronics/battery.md](electronics/battery.md)).
-- Depth rating tested?
+- Battery pack: runtime per charge, wire gauge (charger: see [electronics/battery.md](electronics/battery.md)).
+- Depth rating not tested yet.
 
 ## Build notes
 
@@ -83,4 +83,6 @@ Only steps that differ from the original [build instructions](../../upstream/sas
 
 ## Tested
 
-<where, how deep, how long, what worked, what did not>
+Not yet: the Blue Robotics version is not fully assembled (one machined part is still pending). No depth tests so far.
+
+Datasheets and wiring: [docs/datasheets.md](../../docs/datasheets.md).

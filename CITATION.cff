@@ -1,15 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this design, please cite it as below, and also cite the original SASe paper."
-title: "<PROJECT NAME>: an eDNA sampler based on SASe"
+title: "PrimePrevention: an eDNA sampler based on SASe"
 type: software
 authors:
-  - family-names: "<Family name>"
-    given-names: "<Given name>"
-    affiliation: "<Institution>"
+  - family-names: "Mahler"
+    given-names: "Mathis"
+    affiliation: "Thünen Institute of Baltic Sea Fisheries"
+  - family-names: "Hermann"
+    given-names: "Andreas"
+    affiliation: "Thünen Institute of Baltic Sea Fisheries"
+contact:
+  - name: "Thünen Institute of Baltic Sea Fisheries"
+    email: "hyfive@thuenen.de"
 license: CC-BY-SA-4.0
-repository-code: "https://github.com/<user>/<repo>"
+repository-code: "https://github.com/HyFiVeUser/eDNA-Sampler"
 version: "2.0"
-date-released: "<YYYY-MM-DD>"
+date-released: "2026-12-18"
 references:
   - type: article
     title: "Subsurface automated samplers for eDNA (SASe) for biological monitoring and research"

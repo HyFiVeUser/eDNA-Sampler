@@ -1,6 +1,6 @@
 # Software guide – setting the pumping time
 
-> **Draft.** Steps marked **TODO** still need to be checked on real hardware.
+> Steps marked **not tested** were taken from the OSBK documentation or code and have not been tried by us.
 
 Both versions (SASe V2 and Blue Robotics) use the OSBK module (m2 mainboard + i2 interface board) to switch the
 pump motor(s) via the DRV8871 motor driver(s). What the pump does is defined by two files on the interface board:
@@ -46,7 +46,7 @@ switching the motors. Do not set it much lower. `sensorVoltage` must stay at 3.3
 The eDNA sampler is added as a device in the OSBK app, where the pumping duration can be configured.
 General set-up of an OSBK module with the app: [OSBK set-up guide](https://gitlab.awi.de/osbk/documentation/manuals/-/blob/main/docs/guides/set-up_guide.md).
 
-- **TODO:** step-by-step with screenshots (add device, where the duration is set, how it is sent to the module).
+Step-by-step screenshots of the app are not included.
 
 Note: a configuration sent from the app (or SD card) replaces the files on the interface board. Changes uploaded
 via way C are overwritten the next time a configuration is sent from the app.
@@ -74,7 +74,7 @@ interface board by itself, over the same serial link the app uses:
 So `config.json` must be on the card too (`.py` files alone start no transfer), and `sensor_lib.py` must be listed in
 `pythonFileNames`. After new sensor code is sent, the mainboard archives the measurements stored so far on the SD card and starts a new set (`ARCHIVE_INSTEAD_OF_DELETE_FILES = true` in `fw-main/src/storage/sd_measurement_storage.h`).
 
-- **TODO:** test this way with the eDNA sampler (so far only checked in the code).
+**Not tested** with the eDNA sampler (only checked in the code).
 
 ## C. Source code + USB upload
 
@@ -138,8 +138,8 @@ python tools/upload_firmware.py
    Close it again before the next upload.
 3. **Before field use:** open the mainboard serial monitor, type `dev_mode off` (red LED goes off), close the monitor.
 
-- **TODO:** confirm which serial monitor shows the motor messages, and whether the mainboard reset is enough or a
-  power cycle is needed.
+**Not tested:** which serial monitor shows the motor messages, and whether the mainboard reset is enough or a
+power cycle is needed.
 
 ## Troubleshooting
 
@@ -150,7 +150,6 @@ python tools/upload_firmware.py
 | Interface board shows up as a USB drive | MicroPython is missing. Install the image (below), then write the board ID, then upload again. |
 | Board keeps resetting / USB drive disappears while flashing | The mainboard resets the interface board: switch on `dev_mode`, or hold *Reset MCU* on the mainboard. |
 | Messages arrive less often than expected | `sampleIntervalMs` in `config.json`. |
-| Only ~1 V at the outputs | **Open issue**, cause unknown (seen 2026-08). Not enough for the motor driver. |
 
 ### Reinstall the interface board completely
 

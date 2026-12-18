@@ -10,13 +10,14 @@ O-Ring Flange,"Blue Robotics O-ring flange, 3"" series (BR-100416)",2,Blue Robot
 Blank End Cap,"Blue Robotics end cap, 3"" series (WTE3-M-END-CAP-R1)",2,Blue Robotics,Aluminium,new (replaces Fixed End Cap),,one closes the tube; one is the stock for the Pump End Cap
 Pump,Williamson 100-series peristaltic pump head,1,Williamson,Other,one instead of two,https://www.wmcpumps.com/user/cadfiles/100_series_pump_head_only.zip,comes with screws to fix to the end cap
 Sample Motor,Pololu 25D metal gearmotor 34:1 without encoder,1,Pololu,Other,one instead of two,https://www.pololu.com/file/0J1113/25d-gearmotor-3d-models.zip (25d-metal-gearmotor-34-47.step),
-Motor shaft X-Ring,AS568-007 X-ring,1,OringStore,Nitrile,one instead of two,,
+Motor shaft X-Ring,AS568-007 X-ring,1,"e.g. Arcus https://www.o-ring.de/ (datasheet source), or any O-ring supplier",Chloroprene (CR) 70 Shore A,one instead of two; Chloroprene instead of Nitrile,,
 On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,same,https://blu-sub.com/cdn/shop/files/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP,
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,License CERN-OHL-P-2.0
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
 Motor driver,Hailege DRV8871 motor driver board,1,https://www.amazon.de/Hailege-DRV8871-Breakout-H-Bridge-6-5V-45V/dp/B0CJY3K2N3,Other,one instead of two,,
-Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (replaces 8x AA and holder),,"No BMS provided; a separate charger for 4S Li-ion (16.8 V) is needed, charge outside the sampler; see electronics/battery.md"
-Filter,Sylphium filter – type 0.45µm,1,Sylphium,Other,same,,filter mount not designed yet (see TODO.md)
+Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (replaces 8x AA and holder),,"No BMS provided; a separate charger for 4S Li-ion (16.8 V) is needed, charge outside the sampler; we used an old Blue Robotics lithium charger, no longer available (untested alternative: Blue Robotics H6 PRO); see electronics/battery.md"
+Filter,Sylphium filter – type 0.45µm,1,Sylphium https://sylphium.com/article-page/?apn=17,Other,same,,filter mount not designed yet (see TODO.md)
+Preservation buffer,Sylphium buffer syringe,1,Sylphium https://sylphium.com/article-page/?apn=33,Other,same,,one per filter; filter preserved by hand after retrieval (as SASe V2)
 Screws,M3 length 8 mm – socket head cap screw (ISO 4762 / DIN 912),5,your favorite screw provider,stainless steel,changed,,
 Sheet metal screws,2.9 mm length 10.5 mm,16,your favorite screw provider,stainless steel,changed,,
 Cable connectors,luster terminal 2x2,2,your favorite electronics provider,plastic / metal,same,,connect switch / motor / OSBK

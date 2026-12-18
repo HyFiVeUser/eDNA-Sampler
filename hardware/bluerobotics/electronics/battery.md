@@ -47,11 +47,16 @@ round trays (`br_tray_battery`), held by three battery retainers (`br_retainer_b
   outside, only with a charger for 4S Li-ion (16.8 V).
 - **No BMS:** the pack has no battery management system (BMS) built in. A separate charger is needed
   (not part of the BOM); use one that balances and protects 4S Li-ion packs.
+- **Charger used:** an older Blue Robotics lithium (Li-polymer) battery charger, which is no longer on the market.
+  Untested alternative for rebuilders: the current
+  [Blue Robotics H6 PRO Lithium Battery Charger](https://discuss.bluerobotics.com/t/new-product-h6-pro-lithium-battery-charger/9081)
+  may also work; we have not used it and do not plan to test it. If you use it, set it to Li-ion, 4S (4.2 V per cell),
+  and read the Blue Robotics safety bulletin [TB08 H6 PRO fire risk](https://bluerobotics.com/wp-content/uploads/2023/10/Blue-Robotics-TB08-H6-PRO-FIRE-RISK.pdf) first.
 
 ## Open points (TODO)
 
 - [x] BMS: none provided (separate charger needed)
 - [ ] Wire gauge of the pack leads
-- [ ] Charger model used
+- [x] Charger model used (old Blue Robotics Li-polymer charger, no longer available)
 - [ ] Name of the specialist company (optional)
 - [ ] Measured runtime: how many samples / litres per charge?
