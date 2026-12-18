@@ -9,6 +9,7 @@ are **not stored in this repository**; use the links below (checked 2026-12-18).
 | Motor driver chip TI DRV8871 (on the Hailege DRV8871 board) | both versions | product page https://www.ti.com/product/DRV8871, datasheet https://www.ti.com/lit/ds/symlink/drv8871.pdf |
 | Pololu 25D metal gearmotor 34:1 LP 12V, without encoder (item #3252) | both versions | product page https://www.pololu.com/product/3252, datasheet https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors.pdf |
 | Williamson 100-series peristaltic pump head | both versions | https://www.wmcpumps.com (datasheet "100 SERIES pump head only"; CAD: see `hardware/*/cad/vendor_parts/README.md`) |
+| X-ring AS568-007, chloroprene (CR) 70 Shore A (motor shaft seal) | both versions | Arcus, https://www.o-ring.de/ |
 | Sylphium filter | both versions | https://sylphium.com/article-page/?apn=17 |
 | Sylphium buffer syringe (preservation) | both versions | https://sylphium.com/article-page/?apn=33 |
 | Blu-Sub M10 rotary on/off switch | both versions | see `hardware/*/cad/vendor_parts/README.md` |

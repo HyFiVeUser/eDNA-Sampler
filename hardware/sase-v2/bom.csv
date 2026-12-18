@@ -12,7 +12,7 @@ Acrylic Window,Custom,1,Laser cut / order online,Acrylic,modified,sase_acrylic_w
 Housing Tube,Acrylic tube – inner diameter 80 mm - wall thickness 5 mm,1,order online https://www.acrylic-store.de/acrylglas/acrylglas-rohre/gs-rohre.html,Acrylic,changed (was PVC pipe),,doesn't need to be transparent
 Pumps,Williamson 100-series peristaltic pump head,2,Williamson,Other,same,https://www.wmcpumps.com/user/cadfiles/100_series_pump_head_only.zip,come with screws to fix to lid
 Sample Motors,Pololu 25D metal gearmotor 34:1 without encoder,2,Pololu,Other,changed (SASe: 34:1 + 99:1),https://www.pololu.com/file/0J1113/25d-gearmotor-3d-models.zip (25d-metal-gearmotor-34-47.step),two sampling pumps for two parallel samples; no preservative pump used
-Motor shaft X-Rings,AS568-007 X-ring,2,OringStore,Chloroprene (CR) 70 Shore A,changed (SASe: Nitrile/Buna-N),,
+Motor shaft X-Rings,AS568-007 X-ring,2,Arcus https://www.o-ring.de/,Chloroprene (CR) 70 Shore A,changed (SASe: Nitrile/Buna-N),,
 End cap O-Ring,AS568-236 O-ring,1,OringStore,Silicone,same,,for the Flanged End Cap only; the Fixed End Cap is glued in (as in SASe)
 On/off switch,M10 rotary on/off switch (Blu-Sub),1,https://blu-sub.com/de/collections/subsea-switches-potentiometers/products/subsea-rotary-m10-on-off-switch,Aluminium,new,https://blu-sub.com/cdn/shop/files/Blu-Sub_M10_Rotary_On-Off_Switch_Alum.STEP,
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Teensy 3.5 + SASe board),,License CERN-OHL-P-2.0
