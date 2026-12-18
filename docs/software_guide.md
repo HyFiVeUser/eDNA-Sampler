@@ -61,7 +61,20 @@ The mainboard reads a configuration from the SD card (see the
 2. Insert the card into the mainboard, or restart the module with the card inserted.
 3. The module takes over the configuration, overwrites the active one and **deletes the files from the card**.
 
-- **TODO:** test this way with the eDNA sampler.
+The SD card sits on the mainboard. According to the fw-main code, the mainboard then passes the files on to the
+interface board by itself, over the same serial link the app uses:
+
+- `fw-main/src/sd_card_handler_task.cpp`, `checkForConfig()`: copies `*.py` from the card to the mainboard flash
+  (`/imcu-code/`) and hands `config.json` to the config task; deletes both on the card.
+- `fw-main/src/interface_mcu_uart_task.cpp`, `checkForNewConfiguration()` → `markPendingTransfer()`.
+- `fw-main/src/imcu_code_transfer_controller.cpp`, `updateTransferState()`: sends `config.json` and every file named
+  in `pythonFileNames` to the interface board, then resets it.
+- `fw-interface/src/mmcu_uart.py` (`UART_HEADER_SENSOR_CODE`): the interface board writes the files to `Sensorfolder/`.
+
+So `config.json` must be on the card too (`.py` files alone start no transfer), and `sensor_lib.py` must be listed in
+`pythonFileNames`. Note that a new configuration also clears the measurements stored for the old one.
+
+- **TODO:** test this way with the eDNA sampler (so far only checked in the code).
 
 ## C. Source code + USB upload
 
