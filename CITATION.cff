@@ -9,6 +9,9 @@ authors:
   - family-names: "Hermann"
     given-names: "Andreas"
     affiliation: "Thünen Institute of Baltic Sea Fisheries"
+contact:
+  - name: "Thünen Institute of Baltic Sea Fisheries"
+    email: "hyfive@thuenen.de"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/HyFiVeUser/eDNA-Sampler"
 version: "2.0"

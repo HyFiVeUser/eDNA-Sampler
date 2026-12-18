@@ -31,5 +31,6 @@ Open work before the repository is published. Tick items off as they are done.
 - [ ] Find the cause of ~1 V at the interface board outputs (seen 2026-08)
 - [ ] Field/lab test results (depth, volume accuracy, deployments)
 - [x] Project name, authors; `CITATION.cff` filled
-- [ ] Contact (e-mail) and optional ORCID iDs of the authors
+- [x] Contact (README, section Contact; also in `CITATION.cff`)
+- [ ] Optional: ORCID iDs of the authors in `CITATION.cff`
 - [x] Replace `LICENSE` placeholder with full CC BY-SA 4.0 text
