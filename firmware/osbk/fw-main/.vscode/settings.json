@@ -1,0 +1,13 @@
+{
+    "editor.formatOnSave": true,
+    "[cpp]": {
+        "editor.rulers": [
+            100,
+        ],
+    },
+    "[c]": {
+        "editor.rulers": [
+            100,
+        ]
+    },
+}

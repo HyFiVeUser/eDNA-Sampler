@@ -1,0 +1,5 @@
+pyserial == 3.5
+requests == 2.31.*
+keyboard == 0.13.*
+isodate
+bleak

@@ -46,7 +46,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
    - Laser-cut parts: `laser/dxf/`
    - Editable CAD: `cad/step/` (neutral STEP), native files in `cad/native/`
 4. Build following `hardware/<version>/README.md` (and, where unchanged, the original [build instructions](upstream/sase-v3c/docs/BuildInstructions.pdf)).
-5. Flash the firmware from [`firmware/`](firmware/) and follow the original [operation instructions](upstream/sase-v3c/docs/OperationInstructions.pdf) unless stated otherwise.
+5. Set the pumping time and load the code onto the OSBK module as described in the **[software guide](docs/software_guide.md)** (firmware in [`firmware/`](firmware/)); otherwise follow the original [operation instructions](upstream/sase-v3c/docs/OperationInstructions.pdf).
 
 ## Repository layout
 
@@ -59,6 +59,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ├── TODO.md              ← open work
 ├── docs/
 │   ├── comparison.md    ← SASe vs. SASe V2 vs. Blue Robotics, side by side
+│   ├── software_guide.md ← set the pumping time, upload code to the OSBK module
 │   └── images/
 ├── hardware/
 │   ├── sase-v2/         ← SASe V2, same layout as bluerobotics/
@@ -71,7 +72,9 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 │       ├── laser/dxf/   ← 2D cut files
 │       ├── electronics/ ← PCB/Gerber/wiring, if changed
 │       └── images/
-├── firmware/            ← microcontroller code (if changed)
+├── firmware/
+│   ├── Sensorfolder/    ← our pump program (sensor_lib.py) + OSBK config.json
+│   └── osbk/            ← snapshot of the OSBK firmware (fw-main, fw-interface), BSD-3-Clause
 └── upstream/sase-v3c/   ← unmodified original SASe files, for reference
 ```
 
@@ -96,7 +99,7 @@ The original authors are not affiliated with and do not endorse this project.
 
 ## License
 
-All hardware designs, documentation and code in this repository are released under **[CC BY-SA 4.0](LICENSE)** unless a file says otherwise. Files in `upstream/` remain under their original CC BY 4.0 license.
+All hardware designs, documentation and code in this repository are released under **[CC BY-SA 4.0](LICENSE)** unless a file says otherwise. Files in `upstream/` remain under their original CC BY 4.0 license. The OSBK firmware in `firmware/osbk/` remains under its original BSD-3-Clause license.
 
 ## Citation
 

@@ -26,7 +26,9 @@ Open work before the repository is published. Tick items off as they are done.
 - [ ] `docs/comparison.md`: fill remaining TODO cells
 - [ ] Blue Robotics: document the manual preservation procedure (product, volume, timing)
 - [ ] Blue Robotics: wiring diagram OSBK ↔ DRV8871 ↔ motor, battery, switch
-- [ ] Firmware: where is the code for the OSBK version? Add to `firmware/` or link
+- [x] Firmware: OSBK firmware snapshot + pump program in `firmware/`
+- [ ] Software guide (`docs/software_guide.md`): OSBK app steps with screenshots, test SD-card way, check TODOs on hardware
+- [ ] Find the cause of ~1 V at the interface board outputs (seen 2026-08)
 - [ ] Field/lab test results (depth, volume accuracy, deployments)
 - [ ] Project name, authors, contact; fill `CITATION.cff`
 - [x] Replace `LICENSE` placeholder with full CC BY-SA 4.0 text

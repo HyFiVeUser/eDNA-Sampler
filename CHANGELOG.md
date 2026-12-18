@@ -3,6 +3,12 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Hardware versions are named `sase-v2` and `bluerobotics`;
 Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of each version.
 
+## [firmware] Firmware (both versions) – 2026-12-18
+### Added
+- OSBK firmware snapshot, unmodified, BSD-3-Clause: `firmware/osbk/fw-main` (mainboard m2) and `firmware/osbk/fw-interface` (interface board i2)
+- Our pump program and module configuration in `firmware/Sensorfolder/` (motor 1 runs 40 min, starting 5 s after start-up; motor 2 not used)
+- Software guide `docs/software_guide.md` (draft): setting the pumping time via OSBK app, SD card or USB upload
+
 ## [bluerobotics] Blue Robotics version – <YYYY-MM-DD>
 ### Changed (compared to SASe V2)
 - Housing (because the printed SASe V2 housing leaked): Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) instead of printed end caps and glued tube

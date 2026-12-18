@@ -1,0 +1,9 @@
+CompileFlags:
+  # A lot of ESP32 toolchain flags are GCC/Xtensa-specific and can confuse clangd’s parser
+  Remove: [-m*, -f*]
+
+# Default: treat everything as “3rd party / noisy”
+Index:
+  Background: Skip
+Diagnostics:
+  Suppress: '*'

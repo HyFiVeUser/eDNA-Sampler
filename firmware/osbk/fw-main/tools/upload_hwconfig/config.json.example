@@ -1,0 +1,42 @@
+{
+    "mainMcu": {
+        "datanodeAddress": "",
+        "wifiSsid": "",
+        "wifiPassword": "",
+        "itemUuid": "",
+        "itemToken": "",
+        "bluetoothName": "",
+        "poweroffThresholdMs": 2000,
+        "poweroffEnable": false,
+        "measurementStart": -1,
+        "measurementStop": -1
+    },
+    "interfaceMcu": {
+        "sensorInterfaces": [
+            "i2c"
+        ],
+        "i2cFrequency": 100000,
+        "sensorVoltage": 3.3,
+        "sampleIntervalMs": 1000,
+        "sensorPrepMs": 0,
+        "pythonFileNames": [
+            "sensor_lib.py"
+        ],
+        "parameters": [
+            {
+                "id": "01",
+                "uuid": "",
+                "name": "Temperature",
+                "unit": "C",
+                "icon": "temperature"
+            },
+            {
+                "id": "02",
+                "uuid": "",
+                "name": "Humidity",
+                "unit": "%",
+                "icon": "droplet-percent"
+            }
+        ]
+    }
+}

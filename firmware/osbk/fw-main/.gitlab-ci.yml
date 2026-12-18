@@ -1,0 +1,316 @@
+stages: [build, publish, release, cleanup, sync_main_to_develop, rotate_api_token]
+
+variables:
+  APP_NAME: "osbk-fw-main"
+  PIO_ENV: "esp32s3release"
+  SEMVER_REGEX: '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?(\+([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?$'
+
+default:
+  image: debian:stable-slim
+  before_script:
+    - set -euo pipefail
+    - apt-get update -y
+    - >
+      apt-get install -y --no-install-recommends
+      ca-certificates curl git python3 jq
+      python3-venv python3-pip zip
+
+check-version-tag:
+  stage: build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  script: |
+    echo "Checking SemVer for tag: $CI_COMMIT_TAG"
+    if [[ ! "$CI_COMMIT_TAG" =~ $SEMVER_REGEX ]]; then
+      echo "❌ Blocking release jobs for this pipeline as the tag does not follow SemVer 2.0.0 and start with 'v' (e.g., v1.2.3 or v1.2.3-rc.1)."
+      exit 1
+    fi
+
+    echo "Checking that tag commit is on default branch: $CI_DEFAULT_BRANCH"
+    git fetch --no-tags --unshallow origin "$CI_DEFAULT_BRANCH" 2>/dev/null || git fetch --no-tags origin "$CI_DEFAULT_BRANCH"
+    if ! git merge-base --is-ancestor "$CI_COMMIT_SHA" "origin/$CI_DEFAULT_BRANCH"; then
+      echo "❌ Blocking release jobs for this pipeline as the tag $CI_COMMIT_TAG does not point to a commit reachable from $CI_DEFAULT_BRANCH"
+      exit 1
+    fi
+
+build-pio:
+  stage: build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+  before_script:
+    - !reference [default, before_script]
+    - python3 -m venv .venv
+    - . .venv/bin/activate
+    - python -m pip install --upgrade pip wheel
+    # Install PlatformIO (Core) and esptool locally
+    - pip install "platformio>=6.1" "esptool>=4"
+  script:
+    - . .venv/bin/activate
+    - pio run -e "$PIO_ENV"
+    - mkdir -p out
+    - mkdir -p out-zip
+
+    - |
+      if [[ -n "${CI_COMMIT_TAG:-}" ]] && [[ "$CI_COMMIT_TAG" =~ $SEMVER_REGEX ]] && \
+         { git fetch --no-tags --unshallow origin "$CI_DEFAULT_BRANCH" 2>/dev/null || git fetch --no-tags origin "$CI_DEFAULT_BRANCH"; } && \
+         git merge-base --is-ancestor "$CI_COMMIT_SHA" "origin/$CI_DEFAULT_BRANCH"; then
+        VERSION="$CI_COMMIT_TAG"
+      else
+        VERSION="dev-${CI_COMMIT_SHORT_SHA}"
+      fi
+      VERSION="${VERSION//\//-}"
+    - echo "Building firmware for VERSION=${VERSION}"
+    - printf "VERSION=%s\n" "$VERSION" > version.env
+
+    - cp .pio/build/${PIO_ENV}/flash-manifest.json out-zip/flash-manifest.json || true
+    - |
+      for path in $(jq -r '.images[].path' out-zip/flash-manifest.json); do
+        cp .pio/build/${PIO_ENV}/${path} out-zip/$(basename "$path")
+      done
+    - cp tools/flash_partition_manifest.py out-zip/flash_partition_manifest.py
+
+    # assebmle combined factory image including all necessary partitions
+    # Currently not used, as it would overwrite the board_id partition
+    # Should be reenabled once board_id data moves to the back of the flash or into eFuse's.
+    # - python .gitlab/merge_factory_image.py --working-dir out-zip --out out-zip/${APP_NAME}-${PIO_ENV}-combined.bin
+
+    - zip -j out/${APP_NAME}-${PIO_ENV}-${VERSION}-full.zip out-zip/*
+    - cp out-zip/app.bin out/${APP_NAME}-${PIO_ENV}-${VERSION}-app.bin
+
+    - MANIFEST="out/${APP_NAME}-${PIO_ENV}-manifest.json"
+    - |
+      jq -n --arg app "$APP_NAME" --arg target "$PIO_ENV" --arg ver "$VERSION" --arg date "$(date -u --iso-8601=seconds)" \
+          '{app_name:$app, target:$target, version:$ver, release_date:$date, images:[]}' > "$MANIFEST"
+    - |
+      for f in out/*; do
+          [ -f "$f" ] || continue
+          [ "$f" = "$MANIFEST" ] && continue
+          filename=$(basename "$f")
+          sha=$(sha256sum "$f" | awk '{print $1}')
+          size=$(stat -c%s "$f")
+
+          case "$filename" in
+            *app.bin) type="app" ;;
+            *full.zip) type="bundle" ;;
+          esac
+          jq --arg type "$type" --arg filename "$filename" --arg sha256 "$sha" --argjson size "$size" \
+            '.images += [{type:$type, filename:$filename, sha256:$sha256, size:$size}]' \
+            "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
+      done
+
+
+  artifacts:
+    paths:
+      - out/
+      - version.env
+    expire_in: 2 weeks
+    reports:
+      dotenv: version.env
+
+publish-dev:
+  stage: publish
+  needs: 
+    - job: build-pio
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_success
+    - when: never
+  script:
+    - PKG_NAME="${APP_NAME}-dev"
+    - echo "Publishing DEV package ${PKG_NAME} @ ${VERSION}"
+    - |
+      PKG_BASE="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/${PKG_NAME}/$VERSION"
+      for f in out/*; do
+        echo "Uploading $(basename "$f")"
+        curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+             --upload-file "$f" \
+             "$PKG_BASE/$(basename "$f")"
+      done
+
+publish-release:
+  stage: publish
+  needs: 
+    - job: check-version-tag
+    - job: build-pio
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  script: |
+    PKG_BASE="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG"
+    for f in out/*; do
+      echo "Uploading $f"
+      curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" "$PKG_BASE/$(basename "$f")"
+    done
+
+create_release:
+  stage: release
+  needs: 
+      - job: build-pio
+        artifacts: true
+      - job: publish-release
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  before_script: []
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: '$CI_COMMIT_TAG_MESSAGE'
+    name: "Release $CI_COMMIT_TAG"
+    assets:
+      links:
+        - name: "${APP_NAME}-${PIO_ENV}-${VERSION}-app.bin"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG/${APP_NAME}-${PIO_ENV}-${VERSION}-app.bin"
+          filepath: "/$APP_NAME/${APP_NAME}-${PIO_ENV}-${VERSION}-app.bin"
+          link_type: "image"
+        - name: "${APP_NAME}-${PIO_ENV}-${VERSION}-full.zip"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG/${APP_NAME}-${PIO_ENV}-${VERSION}-full.zip"
+          filepath: "/$APP_NAME/${APP_NAME}-${PIO_ENV}-${VERSION}-full.zip"
+          link_type: "other"
+        - name: "${APP_NAME}-${PIO_ENV}-manifest.json"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG/${APP_NAME}-${PIO_ENV}-manifest.json"
+          filepath: "/$APP_NAME/${APP_NAME}-${PIO_ENV}-manifest.json"
+          link_type: "other"
+  script:
+    - echo "Release created"
+
+
+cleanup_dev_packages:
+  stage: cleanup
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CLEANUP_ONLY == "1"'
+      when: always
+    - when: never
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends python3 python3-venv python3-pip
+    - python3 -m venv .venv
+    - .venv/bin/pip install --upgrade pip setuptools wheel
+    - .venv/bin/pip install --no-cache-dir "python-gitlab>=6"    
+  script:
+    - .venv/bin/python .gitlab/cleanup_dev_packages.py
+
+
+create-mr-main-to-develop:
+  stage: sync_main_to_develop
+  rules:
+    - if: "$CI_PIPELINE_SOURCE == \"push\" && $CI_COMMIT_BRANCH == \"main\""
+      when: always
+  variables:
+    GIT_DEPTH: "0"  # ensure full history available
+  script:
+    # extra guard: only run on main
+    - "if [ \"${CI_COMMIT_BRANCH:-}\" != \"main\" ]; then echo \"Not on main (${CI_COMMIT_BRANCH:-}). Skipping.\"; exit 0; fi"
+
+    # require API_TOKEN variable
+    - "test -n \"${API_TOKEN:-}\" || { echo \"API_TOKEN not set\"; exit 1; }"
+
+    # fetch latest refs for main and develop
+    - "git fetch --no-tags --prune origin main:main develop:develop"
+
+    # how many commits is main ahead of develop?
+    - "ahead_count=$(git rev-list --count develop..main || echo 0); echo \"main is ahead of develop by $ahead_count commits.\""
+
+    - "if [ \"$ahead_count\" -eq 0 ]; then echo \"No commits on main that are missing in develop. Nothing to do.\"; exit 0; fi"
+
+    # fetch open merge requests (main -> develop)
+    - "echo \"Fetching open MRs from main -> develop...\""
+    - "response=$(curl -sS --fail --header \"PRIVATE-TOKEN: $API_TOKEN\" \"$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests?state=opened&source_branch=main&target_branch=develop\" || true)"
+
+    # check response is an array; if there are open MRs, exit success (nothing to do)
+    - |
+      if echo "$response" | jq -e 'type == "array"' >/dev/null 2>&1; then
+        existing_count=$(echo "$response" | jq 'length')
+        echo "Number of open MRs from main -> develop: $existing_count"
+        if [ "$existing_count" -gt 0 ]; then
+          echo "Existing MR(s) found — no new MR will be created."
+          exit 0
+        fi
+      else
+        echo "$response"
+        echo "API response is not an array or curl failed. Response:"
+        exit 1
+      fi
+
+    # build title and description
+    - "mr_title=\"chore(sync): merge main → develop (auto) — $(date -u +%Y-%m-%d)\""
+    - mr_desc=$(printf "Automated MR created by CI to bring 'develop' up-to-date with 'main'.")
+    - echo "$mr_desc"
+
+
+    # create the MR (payload via jq)
+    - |
+      create_payload=$(jq -nc \
+        --arg s "main" \
+        --arg t "develop" \
+        --arg title "$mr_title" \
+        --arg desc "$mr_desc" \
+        '{source_branch:$s, target_branch:$t, title:$title, description:$desc}')
+    - "echo \"Creating MR with title: $mr_title\""
+    - "response=$(curl -sS --fail -H \"Content-Type: application/json\" --header \"PRIVATE-TOKEN: $API_TOKEN\" -X POST \"$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests\" -d \"$create_payload\" || true)"
+
+    # print API response and check success
+    - "echo \"$response\" | jq . || echo \"$response\""
+    - |
+      if echo "$response" | jq -e '.id' >/dev/null 2>&1; then
+        echo "Merge Request successfully created."
+      else
+        echo "Failed to create Merge Request — response above."
+        exit 1
+      fi
+
+
+rotate_token:
+  stage: rotate_api_token
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $ROTATE_TOKEN == "1"'
+      when: always
+    - when: never
+  script:
+    - echo "🔄 Starting project token rotation..."
+    - |
+      RESPONSE=$(curl --silent --request POST \
+        --header "PRIVATE-TOKEN: $API_TOKEN" \
+        --header "Content-Type: application/json" \
+        --data @- "$CI_API_V4_URL/projects/$CI_PROJECT_ID/access_tokens/self/rotate" <<EOF
+      {
+        "expires_at": "$(date -d '+90 days' +%F)"
+      }
+      EOF
+      )
+    - echo "$RESPONSE"
+
+    - NEW_TOKEN=$(echo "$RESPONSE" | jq -r '.token // empty')
+
+    - |
+      if [ -z "$NEW_TOKEN" ]; then
+        echo "❌ Failed to create new token. Exiting."
+        exit 1
+      fi
+    - echo "✅ New token generated successfully."
+
+    - |
+      UPDATE_RESPONSE=$(curl --silent --request PUT \
+        --header "PRIVATE-TOKEN: $NEW_TOKEN" \
+        --header "Content-Type: application/json" \
+        --data @- "$CI_API_V4_URL/projects/$CI_PROJECT_ID/variables/API_TOKEN" <<EOF
+      {
+        "value": "$NEW_TOKEN",
+        "hidden": true,
+        "masked": true,
+        "protected": true
+      }
+      EOF
+      )
+    - echo "$UPDATE_RESPONSE"
+    - echo "✅ CI variable updated successfully."
