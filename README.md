@@ -58,6 +58,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ├── docs/
 │   ├── comparison.md    ← SASe vs. SASe V2 vs. Blue Robotics, side by side
 │   ├── software_guide.md ← set the pumping time, upload code to the OSBK module
+│   ├── datasheets.md    ← links to datasheets/schematics of purchased parts, wiring
 │   └── images/
 ├── hardware/
 │   ├── sase-v2/         ← SASe V2, same layout as bluerobotics/

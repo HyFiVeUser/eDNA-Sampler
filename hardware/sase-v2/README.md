@@ -24,7 +24,7 @@
 **Based on:** SASe V3c
 **Key idea:** keeps the SASe concept (3D-printed end caps and lid, two pumps on the lid, acrylic window) but with corrected dimensions, an acrylic tube (ID 80 mm, wall 5 mm) instead of the PVC pipe, a redesigned battery/electronics frame and an external filter holder. Electronics are already the OSBK modules (same as the Blue Robotics version), with two motor drivers.
 
-**Two sampling pumps, no preservative pump.** Preservation is done by hand after retrieval, so the SASe preservative pump (99:1) was not needed. Instead a second 34:1 pump was fitted to take two samples at the same time. In practice the 8× AA batteries had to be replaced after one, at most two, double samples – one reason for the larger battery pack in V2.
+**Two sampling pumps, no preservative pump.** Preservation is done by hand after retrieval with a separate Sylphium buffer syringe, so the SASe preservative pump (99:1) was not needed. Instead a second 34:1 pump was fitted to take two samples at the same time. In practice the 8× AA batteries had to be replaced after one, at most two, double samples – one reason for the larger battery pack in V2.
 
 ## Parts
 
@@ -84,4 +84,7 @@ Only steps that differ from the original [build instructions](../../upstream/sas
 
 ## Tested
 
-<where, how deep, how long, what worked, what did not>
+- No depth tests: the last prototype leaked.
+- Deployments so far: sampling from a bucket.
+
+Datasheets and wiring: [docs/datasheets.md](../../docs/datasheets.md).

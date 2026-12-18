@@ -24,12 +24,11 @@ Open work before the repository is published. Tick items off as they are done.
 - [x] Blue Robotics: machining drawing for `br_end_cap_pump` (rev. 2)
 - [ ] Fill remaining TODO rows in both `bom.csv` (screws, tubing, connectors, sources, prices) – in progress
 - [ ] `docs/comparison.md`: fill remaining TODO cells
-- [ ] Blue Robotics: document the manual preservation procedure (product, volume, timing)
-- [ ] Blue Robotics: wiring diagram OSBK ↔ DRV8871 ↔ motor, battery, switch
+- [x] Preservation: manual, with a separate Sylphium buffer syringe (both versions; in both `bom.csv`)
+- [x] Datasheets / schematics: links to the manufacturers in `docs/datasheets.md`
 - [x] Firmware: OSBK firmware snapshot + pump program in `firmware/`
-- [ ] Software guide (`docs/software_guide.md`): OSBK app steps with screenshots, test SD-card way, check TODOs on hardware
-- [ ] Find the cause of ~1 V at the interface board outputs (seen 2026-08)
-- [ ] Field/lab test results (depth, volume accuracy, deployments)
+- [ ] Optional / for contributors: software guide – app screenshots, test the SD-card way
+- [ ] Field/lab test results: no depth test yet (last prototype leaked; Blue Robotics version not fully assembled yet). So far only sampling from a bucket
 - [x] Project name, authors; `CITATION.cff` filled
 - [x] Contact (README, section Contact; also in `CITATION.cff`)
 - [ ] Optional: ORCID iDs of the authors in `CITATION.cff`

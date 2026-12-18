@@ -64,7 +64,7 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 
 ## Design decisions
 
-- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval, because of concerns about contamination/purity when the preservative system is integrated.
+- **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval with a separate Sylphium buffer syringe (as in SASe V2), because of concerns about contamination/purity when the preservative system is integrated.
 - **One pump instead of two.** SASe V2 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. The Blue Robotics version goes back to one pump with a larger 12-cell Li-ion pack (4S3P, Samsung INR18650-35E, see [electronics/battery.md](electronics/battery.md)).
 - **Off-the-shelf enclosure** (Blue Robotics) instead of a glued PVC/SLA housing. TODO: one sentence on why (depth rating, reusability, no epoxy?).
 
@@ -73,7 +73,7 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 See [TODO.md](../../TODO.md). Blue Robotics-specific:
 - Filter mount (Sterivex holder, tubing, check valves) is not designed yet.
 - Battery pack: runtime per charge, wire gauge (charger: see [electronics/battery.md](electronics/battery.md)).
-- Depth rating tested?
+- Depth rating not tested yet.
 
 ## Build notes
 
@@ -83,4 +83,6 @@ Only steps that differ from the original [build instructions](../../upstream/sas
 
 ## Tested
 
-<where, how deep, how long, what worked, what did not>
+Not yet: the Blue Robotics version is not fully assembled (one machined part is still pending). No depth tests so far.
+
+Datasheets and wiring: [docs/datasheets.md](../../docs/datasheets.md).

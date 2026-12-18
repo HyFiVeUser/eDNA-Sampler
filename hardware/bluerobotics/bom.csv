@@ -16,7 +16,8 @@ Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,License CERN-OHL-P
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
 Motor driver,Hailege DRV8871 motor driver board,1,https://www.amazon.de/Hailege-DRV8871-Breakout-H-Bridge-6-5V-45V/dp/B0CJY3K2N3,Other,one instead of two,,
 Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (replaces 8x AA and holder),,"No BMS provided; a separate charger for 4S Li-ion (16.8 V) is needed, charge outside the sampler; we used an old Blue Robotics lithium charger, no longer available (untested alternative: Blue Robotics H6 PRO); see electronics/battery.md"
-Filter,Sylphium filter – type 0.45µm,1,Sylphium,Other,same,,filter mount not designed yet (see TODO.md)
+Filter,Sylphium filter – type 0.45µm,1,Sylphium https://sylphium.com/article-page/?apn=17,Other,same,,filter mount not designed yet (see TODO.md)
+Preservation buffer,Sylphium buffer syringe,1,Sylphium https://sylphium.com/article-page/?apn=33,Other,same,,one per filter; filter preserved by hand after retrieval (as SASe V2)
 Screws,M3 length 8 mm – socket head cap screw (ISO 4762 / DIN 912),5,your favorite screw provider,stainless steel,changed,,
 Sheet metal screws,2.9 mm length 10.5 mm,16,your favorite screw provider,stainless steel,changed,,
 Cable connectors,luster terminal 2x2,2,your favorite electronics provider,plastic / metal,same,,connect switch / motor / OSBK

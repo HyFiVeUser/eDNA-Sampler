@@ -3,6 +3,12 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Hardware versions are named `sase-v2` and `bluerobotics`;
 Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of each version.
 
+## [docs] Documentation (both versions) – 2026-12-18
+### Added
+- `docs/datasheets.md`: links to manufacturer datasheets and schematics (OSBK, TI DRV8871, Pololu 25D, Williamson 100, Sylphium) and basic wiring
+- Sylphium buffer syringe (manual preservation) and Sylphium links in both `bom.csv`
+- Test status: no depth tests yet; SASe V2 used for sampling from a bucket
+
 ## [firmware] Firmware (both versions) – 2026-12-18
 ### Added
 - OSBK firmware snapshot, unmodified, BSD-3-Clause: `firmware/osbk/fw-main` (mainboard m2) and `firmware/osbk/fw-interface` (interface board i2)

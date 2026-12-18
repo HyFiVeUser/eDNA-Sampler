@@ -20,7 +20,8 @@ Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,new (replaces Tee
 Motor driver,Hailege DRV8871 motor driver board,2,https://www.amazon.de/Hailege-DRV8871-Breakout-H-Bridge-6-5V-45V/dp/B0CJY3K2N3,Other,new (replaces MOSFETs),,one per pump
 Battery holder,8x AA battery holder,1,Amazon https://www.amazon.de/Goobay-81218-Batteriehalter-Mignon-29-5mm/dp/B06XYZ8FGL/,Other,same,,
 Batteries,AA rechargeable NiMH,8,your favorite batteries shop,Other,same,,
-Filter,Sylphium filter – type 0.45µm,1,Sylphium,Other,changed (was Sterivex),,0.22 µm version (same housing) also tested
+Filter,Sylphium filter – type 0.45µm,1,Sylphium https://sylphium.com/article-page/?apn=17,Other,changed (was Sterivex),,0.22 µm version (same housing) also tested
+Preservation buffer,Sylphium buffer syringe,1,Sylphium https://sylphium.com/article-page/?apn=33,Other,new (replaces preservative pump and DNAGard),,one per filter; filter preserved by hand after retrieval
 Screws,M3 length 6 mm,6,your favorite screw provider,stainless steel,changed,,to fix electronics
 Screws,M3 length 20 mm,6,your favorite screw provider,stainless steel,changed,,"4 to fix Lid, 2 to fix Chassis"
 Nuts,M3,8,your favorite screw provider,stainless steel,changed,,to fix Lid; 2 per screw to counter screw
