@@ -23,6 +23,14 @@ keywords:
   - SASe
   - Baltic Sea
 version: "0.1.0"
+doi: "10.5281/zenodo.25395908"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25395908"
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25395909"
+    description: "Version 0.1.0"
 date-released: "2026-12-18"
 references:
   - type: article

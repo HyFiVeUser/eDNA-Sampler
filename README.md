@@ -1,5 +1,7 @@
 # PrimePrevention – an eDNA sampler based on SASe
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395908.svg)](https://doi.org/10.5281/zenodo.25395908)
+
 > **Alpha (v0.1.0).** Both versions are working prototypes, but not yet tested at depth. Open work is listed in [TODO.md](TODO.md); entries marked **TODO** still need to be filled in.
 
 A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
@@ -102,6 +104,12 @@ All hardware designs, documentation and code in this repository are released und
 ## Citation
 
 If you use this design, please cite both this repository (see [CITATION.cff](CITATION.cff)) and the original SASe paper.
+
+The releases are archived on Zenodo:
+- all versions (always resolves to the latest): doi:[10.5281/zenodo.25395908](https://doi.org/10.5281/zenodo.25395908)
+- v0.1.0: doi:[10.5281/zenodo.25395909](https://doi.org/10.5281/zenodo.25395909)
+
+> Mahler, M., & Hermann, A. (2026). *PrimePrevention: an eDNA sampler based on SASe* (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25395909
 
 ## Contact
 If you have any issues or questions please contact Andreas Hermann or Sascha Winkler, Thuenen Institute of Baltic Sea Fisheries. Write us at hyfive@thuenen.de or open an issue
