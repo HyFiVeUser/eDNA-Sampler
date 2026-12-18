@@ -72,7 +72,7 @@ Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: ar
 
 See [TODO.md](../../TODO.md). Blue Robotics-specific:
 - Filter mount (Sterivex holder, tubing, check valves) is not designed yet.
-- Battery pack: BMS, connector, charger (see [electronics/battery.md](electronics/battery.md)).
+- Battery pack: charger model (no BMS provided; see [electronics/battery.md](electronics/battery.md)).
 - Depth rating tested?
 
 ## Build notes
