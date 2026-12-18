@@ -1,7 +1,17 @@
 # Changelog
 
-Format based on [Keep a Changelog](https://keepachangelog.com/). Hardware versions are named `sase-v2` and `bluerobotics`;
-Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of each version.
+Format based on [Keep a Changelog](https://keepachangelog.com/). The repository is released as a whole with [Semantic Versioning](https://semver.org/) tags (`v0.1.0`, …);
+versions below 1.0 are alpha/prototype states. The sections after the release entry describe each part (`sase-v2`, `bluerobotics`, firmware, docs, upstream) in detail.
+
+## [0.1.0] – 2026-12-18 – first public alpha
+First public release, archived on Zenodo. Contains everything listed in the sections below.
+### Status
+- Both hardware versions are prototypes. No depth tests yet: the last SASe V2 prototype leaked, the Blue Robotics version is not fully assembled. So far only sampling from a bucket.
+### Known open work (see [TODO.md](TODO.md))
+- Blue Robotics version: filter mount not designed yet
+- Vendor models inside the assembly STEP files: redistribution not yet checked
+- Remaining TODO rows in both `bom.csv` and TODO cells in `docs/comparison.md`
+- Software guide: no app screenshots, SD-card way untested
 
 ## [docs] Documentation (both versions) – 2026-12-18
 ### Added

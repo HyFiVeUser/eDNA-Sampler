@@ -1,6 +1,6 @@
 # PrimePrevention – an eDNA sampler based on SASe
 
-> **Draft.** Everything in `<ANGLE BRACKETS>` or marked **TODO / ASSUMPTION** still needs to be filled in or confirmed.
+> **Alpha (v0.1.0).** Both versions are working prototypes, but not yet tested at depth. Open work is listed in [TODO.md](TODO.md); entries marked **TODO** still need to be filled in.
 
 A low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter, derived from the open-source SASe sampler.
 
