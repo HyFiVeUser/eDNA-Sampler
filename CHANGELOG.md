@@ -8,7 +8,7 @@ Git tags (e.g. `sase-v2-1.0`, `bluerobotics-1.0`) mark the published state of ea
 - Housing (because the printed SASe V2 housing leaked): Blue Robotics 3" watertight enclosure (acrylic tube 240 mm, O-ring flanges, blank end cap) instead of printed end caps and glued tube
 - Custom `br_end_cap_pump` (aluminium, machined from Blue Robotics blank end cap WTE3-M-END-CAP-R1) carries pump head, motor and switch; inner rail-and-tray frame (rails 115 mm)
 - Electronics: unchanged from SASe V2 (OSBK m2 + i2), but only one DRV8871 driver since there is one pump
-- Power: 12-cell battery pack instead of 8× AA
+- Power: Li-ion pack 4S3P (12× Samsung INR18650-35E, 14.4 V nominal, approx. 10 Ah), assembled by a specialist company, instead of 8× AA
 ### Removed
 - Second pump: back to one sampling pump (batteries could not support two). Preservation stays manual (purity concerns with an integrated preservative system)
 ### Added 2026-12-17
