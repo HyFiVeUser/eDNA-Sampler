@@ -1,6 +1,6 @@
 # To do
 
-Open work before the repository is published. Tick items off as they are done.
+Open work after the first public alpha (v0.1.0). Tick items off as they are done.
 
 ## Design
 - [ ] **Blue Robotics: design the filter mount** (Sterivex/Sylphium holder, tubing, check valves) – not in the CAD assembly yet

@@ -1,0 +1,42 @@
+{
+  "title": "PrimePrevention: an eDNA sampler based on SASe",
+  "upload_type": "software",
+  "description": "<p>Low-cost, autonomous, submersible water sampler that filters a set volume of water through a Sylphium filter to collect environmental DNA (eDNA). Derived from the open-source SASe sampler (Formel et al. 2021, HardwareX).</p><p>The repository contains two versions: <b>SASe V2</b> (adapted SASe with redrawn housing parts) and the <b>Blue Robotics version</b> (commercial Blue Robotics 3-inch enclosure, OSBK electronics, Li-ion battery pack). Included are CAD files (STEP, STL, Fusion 360), bills of materials, a machining drawing, firmware and documentation.</p><p><b>Status: first public alpha.</b> Both versions are prototypes; no depth tests yet. Open work is listed in TODO.md.</p><p>Developed in the project PrimePrevention, part of the MareXtreme mission of the German Marine Research Alliance (DAM), funded by the German Federal Ministry of Research, Technology and Space (BMFTR).</p><p>Licence: CC BY-SA 4.0, except files in upstream/ (CC BY 4.0, original SASe) and firmware/osbk/ (BSD-3-Clause).</p>",
+  "creators": [
+    {
+      "name": "Mahler, Mathis",
+      "affiliation": "Thünen Institute of Baltic Sea Fisheries"
+    },
+    {
+      "name": "Hermann, Andreas",
+      "affiliation": "Thünen Institute of Baltic Sea Fisheries"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "access_right": "open",
+  "keywords": [
+    "eDNA",
+    "environmental DNA",
+    "water sampler",
+    "open hardware",
+    "SASe",
+    "Baltic Sea",
+    "Blue Robotics",
+    "OSBK"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.ohx.2021.e00239",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.17632/y3dgh36zt9.2",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ],
+  "language": "eng"
+}

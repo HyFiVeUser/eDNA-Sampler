@@ -14,7 +14,15 @@ contact:
     email: "hyfive@thuenen.de"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/HyFiVeUser/eDNA-Sampler"
-version: "2.0"
+abstract: "Low-cost, autonomous, submersible water sampler for environmental DNA (eDNA), derived from the open-source SASe sampler. Two versions: SASe V2 (adapted SASe) and a Blue Robotics version (commercial 3-inch enclosure, OSBK electronics). First public alpha: prototypes, no depth tests yet."
+keywords:
+  - eDNA
+  - environmental DNA
+  - water sampler
+  - open hardware
+  - SASe
+  - Baltic Sea
+version: "0.1.0"
 date-released: "2026-12-18"
 references:
   - type: article
