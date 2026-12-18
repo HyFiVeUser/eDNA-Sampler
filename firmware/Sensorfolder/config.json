@@ -1,0 +1,44 @@
+{
+    "mainMcu": {
+        "datanodeAddress": "",
+        "wifiSsid": "",
+        "wifiPassword": "",
+        "itemUuid": "",
+        "itemToken": "",
+        "bluetoothName": "",
+        "poweroffThresholdMs": 2000,
+        "poweroffEnable": false,
+        "measurementStart": -1,
+        "measurementStop": -1
+    },
+    "interfaceMcu": {
+        "sensorInterfaces": [],
+        "sensorBaudrate": 19200,
+        "i2cFrequency": 100000,
+        "sensorVoltage": 3.3,
+        "sampleIntervalStart": "immediate",
+        "sampleIntervalMs": 1000,
+        "sensorPrepMs": 0,
+        "pythonFileNames": [
+            "sensor_lib.py"
+        ],
+        "parameters": [
+            {
+                "id": "01",
+                "uuid": "",
+                "name": "Motor-1",
+                "unit": "",
+                "type": "status_flag",
+                "icon": "circle-notch"
+            },
+            {
+                "id": "02",
+                "uuid": "",
+                "name": "Motor-2",
+                "unit": "",
+                "type": "status_flag",
+                "icon": "circle-notch"
+            }   
+        ]
+    }
+}

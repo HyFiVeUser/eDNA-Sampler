@@ -16,7 +16,7 @@ https://creativecommons.org/licenses/by/4.0/
 - `upstream/sase-v3c/` – an unmodified copy of the original files (firmware SASeV3c, STL, STEP, DXF, Gerber/drill files,
   bill of materials, build and operation instructions). Only macOS metadata files (`__MACOSX`, `.DS_Store`) were removed
   and the files were unzipped; `docs/bom.csv` is a CSV conversion of `BillofMaterials.docx`.
-- `hardware/sase-v2/`, `hardware/bluerobotics/`, `firmware/` – **modified** versions of the SASe design. The changes are listed in
+- `hardware/sase-v2/`, `hardware/bluerobotics/` – **modified** versions of the SASe design. The changes are listed in
   `CHANGELOG.md` and `docs/comparison.md`.
 
 ## Vendor models
@@ -52,3 +52,12 @@ The original authors are not affiliated with and do not endorse this project.
 - **OSBK – Open Source Building Kit** (modules m2 and i2), Alfred-Wegener-Institut / Helmholtz Innovation Platform SOOP,
   https://gitlab.awi.de/osbk – hardware licensed CERN-OHL-P-2.0 (OSHWA certified, e.g. DE000168, DE000170).
   Used as the electronics of SASe V2 and the Blue Robotics version; design files are not copied into this repository.
+
+## OSBK firmware
+
+`firmware/osbk/fw-main/` and `firmware/osbk/fw-interface/` are unmodified snapshots of the OSBK firmware
+(https://gitlab.awi.de/osbk/firmware/fw-main, https://gitlab.awi.de/osbk/firmware/fw-interface).
+Copyright 2025 by SOOP innovation platform (soop-platform.earth), legally represented by Alfred Wegener Institute,
+Helmholtz Centre for Polar and Marine Research (AWI). Licensed BSD-3-Clause (license text:
+`firmware/osbk/fw-main/LICENSE.md`). Not covered by this repository's CC BY-SA 4.0 license.
+`firmware/Sensorfolder/` (pump program and configuration) is our own work.

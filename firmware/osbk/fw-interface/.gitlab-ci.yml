@@ -1,0 +1,321 @@
+stages: [test, build, publish, release, cleanup, sync_main_to_develop, rotate_api_token] 
+
+variables:
+  APP_NAME: osbk-fw-interface
+  MICROPYTHON_TAG: "v1.26.0"         # adjust when we want to switch to a newer micropython version
+  SEMVER_REGEX: '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?(\+([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?$'
+  
+default:
+  image: debian:stable-slim
+  before_script:
+    - set -euo pipefail
+    - apt-get update -y
+    - apt-get install -y --no-install-recommends ca-certificates curl git make coreutils python3
+
+unit-tests:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+  before_script:
+    - !reference [default, before_script]
+  script:
+    - python3 -m unittest discover -s tests -p "test_*.py" -v
+
+check-version-tag:
+  stage: build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  script: |
+    echo "Checking SemVer for tag: $CI_COMMIT_TAG"
+    if [[ ! "$CI_COMMIT_TAG" =~ $SEMVER_REGEX ]]; then
+      echo "❌ Blocking release jobs for this pipeline as the tag does not follow SemVer 2.0.0 and start with 'v' (e.g., v1.2.3 or v1.2.3-rc.1)."
+      exit 1
+    fi
+
+    echo "Checking that tag commit is on default branch: $CI_DEFAULT_BRANCH"
+    git fetch --no-tags --unshallow origin "$CI_DEFAULT_BRANCH" 2>/dev/null || git fetch --no-tags origin "$CI_DEFAULT_BRANCH"
+    if ! git merge-base --is-ancestor "$CI_COMMIT_SHA" "origin/$CI_DEFAULT_BRANCH"; then
+      echo "❌ Blocking release jobs for this pipeline as the tag $CI_COMMIT_TAG does not point to a commit reachable from $CI_DEFAULT_BRANCH"
+      exit 1
+    fi
+
+compile-base:
+  stage: build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends build-essential cmake ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib 
+  script:
+    - mkdir -p out
+    - |
+      if [[ -n "${CI_COMMIT_TAG:-}" ]] && [[ "$CI_COMMIT_TAG" =~ $SEMVER_REGEX ]] && \
+         { git fetch --no-tags --unshallow origin "$CI_DEFAULT_BRANCH" 2>/dev/null || git fetch --no-tags origin "$CI_DEFAULT_BRANCH"; } && \
+         git merge-base --is-ancestor "$CI_COMMIT_SHA" "origin/$CI_DEFAULT_BRANCH"; then
+        VERSION="$CI_COMMIT_TAG"
+      else
+        VERSION="dev-${CI_COMMIT_SHORT_SHA}"
+      fi
+      VERSION="${VERSION//\//-}"
+    - echo "Building firmware for VERSION=${VERSION}"
+    - printf "VERSION=%s\n" "$VERSION" > version.env
+
+    - git clone --depth 1 --branch ${MICROPYTHON_TAG} https://github.com/micropython/micropython.git
+    - make -C micropython/mpy-cross
+    - pushd micropython/ports/rp2
+    - make submodules
+    - make "BOARD=RPI_PICO" "FROZEN_MANIFEST=$CI_PROJECT_DIR/base-firmware/manifest.py"
+    - popd
+    - mkdir -p out
+    - cp "micropython/ports/rp2/build-RPI_PICO/firmware.uf2" "out/${APP_NAME}-${VERSION}-base-no_filesystem.uf2"
+  artifacts:
+    paths:
+      - out/
+    expire_in: 2 weeks
+    reports:
+      dotenv: version.env
+
+assemble-image:
+  stage: build
+  needs: 
+    - job: compile-base
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+    - when: on_success
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends python3 python3-venv python3-pip
+    - python3 -m venv .venv
+    - .venv/bin/pip install --upgrade pip setuptools wheel
+    - .venv/bin/pip install "uf2utils==0.9.4"
+  script:
+    - >
+      .venv/bin/python -m uf2utils.examples.custom_pico
+      --fs_root "$CI_PROJECT_DIR/src"
+      --upython "out/${APP_NAME}-${VERSION}-base-no_filesystem.uf2"
+      --out "out/${APP_NAME}-${VERSION}.uf2"
+    - .venv/bin/python -m uf2utils.examples.uf2_info "out/${APP_NAME}-${VERSION}.uf2" | tee "out/${APP_NAME}-${VERSION}-UF2INFO.txt"
+    - .venv/bin/python -m uf2utils.examples.uf2_info "out/${APP_NAME}-${VERSION}-base-no_filesystem.uf2" | tee "out/${APP_NAME}-${VERSION}-base-no_filesystem-UF2INFO.txt"
+  artifacts:
+    paths:
+      - out/
+    expire_in: 2 weeks
+
+publish-dev:
+  stage: publish
+  needs:
+    - job: assemble-image
+      artifacts: true
+    - job: compile-base
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_success
+    - when: never
+  script:
+    - PKG_NAME="${APP_NAME}-dev"
+    - echo "Publishing DEV package ${PKG_NAME} @ ${VERSION}"
+    - |
+      PKG_BASE="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/${PKG_NAME}/$VERSION"
+      for f in out/*; do
+        echo "Uploading $(basename "$f")"
+        curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+             --upload-file "$f" \
+             "$PKG_BASE/$(basename "$f")"
+      done
+
+
+publish-release:
+  stage: publish
+  needs:
+    - job: check-version-tag
+    - job: assemble-image
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  script: |
+    PKG_BASE="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG"
+    for f in out/*; do
+      echo "Uploading $f"
+      curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f" "$PKG_BASE/$(basename "$f")"
+    done
+
+create_release:
+  stage: release
+  needs:
+    - job: assemble-image
+      artifacts: true
+    - job: publish-release
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: $CI_COMMIT_TAG
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  before_script: []
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: '$CI_COMMIT_TAG_MESSAGE'
+    name: "Release $CI_COMMIT_TAG"
+    assets:
+      links:
+        - name: "${APP_NAME}-${CI_COMMIT_TAG}-base-no_filesystem.uf2"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG/${APP_NAME}-${CI_COMMIT_TAG}-base-no_filesystem.uf2"
+          filepath: "/$APP_NAME/${APP_NAME}-${CI_COMMIT_TAG}-base-no_filesystem.uf2"
+          link_type: "image"
+        - name: "${APP_NAME}-${CI_COMMIT_TAG}.uf2"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$APP_NAME/$CI_COMMIT_TAG/${APP_NAME}-${CI_COMMIT_TAG}.uf2"
+          filepath: "/$APP_NAME/${APP_NAME}-${CI_COMMIT_TAG}.uf2"
+          link_type: "image"
+  script:
+    - echo "running release_job"
+
+
+cleanup_dev_packages:
+  stage: cleanup
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CLEANUP_ONLY == "1"'
+      when: always
+    - when: never
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends python3 python3-venv python3-pip
+    - python3 -m venv .venv
+    - .venv/bin/pip install --upgrade pip setuptools wheel
+    - .venv/bin/pip install --no-cache-dir "python-gitlab>=6"    
+  script:
+    - .venv/bin/python .gitlab/cleanup_dev_packages.py
+
+
+create-mr-main-to-develop:
+  stage: sync_main_to_develop
+  rules:
+    - if: "$CI_PIPELINE_SOURCE == \"push\" && $CI_COMMIT_BRANCH == \"main\""
+      when: always
+  variables:
+    GIT_DEPTH: "0"  # ensure full history available
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends jq
+  script:
+    # extra guard: only run on main
+    - "if [ \"${CI_COMMIT_BRANCH:-}\" != \"main\" ]; then echo \"Not on main (${CI_COMMIT_BRANCH:-}). Skipping.\"; exit 0; fi"
+
+    # require API_TOKEN variable
+    - "test -n \"${API_TOKEN:-}\" || { echo \"API_TOKEN not set\"; exit 1; }"
+
+    # fetch latest refs for main and develop
+    - "git fetch --no-tags --prune origin main:main develop:develop"
+
+    # how many commits is main ahead of develop?
+    - "ahead_count=$(git rev-list --count develop..main || echo 0); echo \"main is ahead of develop by $ahead_count commits.\""
+
+    - "if [ \"$ahead_count\" -eq 0 ]; then echo \"No commits on main that are missing in develop. Nothing to do.\"; exit 0; fi"
+
+    # fetch open merge requests (main -> develop)
+    - "echo \"Fetching open MRs from main -> develop...\""
+    - "response=$(curl -sS --fail --header \"PRIVATE-TOKEN: $API_TOKEN\" \"$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests?state=opened&source_branch=main&target_branch=develop\" || true)"
+
+    # check response is an array; if there are open MRs, exit success (nothing to do)
+    - |
+      if echo "$response" | jq -e 'type == "array"' >/dev/null 2>&1; then
+        existing_count=$(echo "$response" | jq 'length')
+        echo "Number of open MRs from main -> develop: $existing_count"
+        if [ "$existing_count" -gt 0 ]; then
+          echo "Existing MR(s) found — no new MR will be created."
+          exit 0
+        fi
+      else
+        echo "$response"
+        echo "API response is not an array or curl failed. Response:"
+        exit 1
+      fi
+
+    # build title and description
+    - "mr_title=\"chore(sync): merge main → develop (auto) — $(date -u +%Y-%m-%d)\""
+    - mr_desc=$(printf "Automated MR created by CI to bring 'develop' up-to-date with 'main'.")
+    - echo "$mr_desc"
+
+
+    # create the MR (payload via jq)
+    - |
+      create_payload=$(jq -nc \
+        --arg s "main" \
+        --arg t "develop" \
+        --arg title "$mr_title" \
+        --arg desc "$mr_desc" \
+        '{source_branch:$s, target_branch:$t, title:$title, description:$desc}')
+    - "echo \"Creating MR with title: $mr_title\""
+    - "response=$(curl -sS --fail -H \"Content-Type: application/json\" --header \"PRIVATE-TOKEN: $API_TOKEN\" -X POST \"$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests\" -d \"$create_payload\" || true)"
+
+    # print API response and check success
+    - "echo \"$response\" | jq . || echo \"$response\""
+    - |
+      if echo "$response" | jq -e '.id' >/dev/null 2>&1; then
+        echo "Merge Request successfully created."
+      else
+        echo "Failed to create Merge Request — response above."
+        exit 1
+      fi
+
+
+rotate_token:
+  stage: rotate_api_token
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $ROTATE_TOKEN == "1"'
+      when: always
+    - when: never
+  before_script:
+    - !reference [default, before_script]
+    - apt-get install -y --no-install-recommends jq
+  script:
+    - echo "🔄 Starting project token rotation..."
+    - |
+      RESPONSE=$(curl --silent --request POST \
+        --header "PRIVATE-TOKEN: $API_TOKEN" \
+        --header "Content-Type: application/json" \
+        --data @- "$CI_API_V4_URL/projects/$CI_PROJECT_ID/access_tokens/self/rotate" <<EOF
+      {
+        "expires_at": "$(date -d '+90 days' +%F)"
+      }
+      EOF
+      )
+    - echo "$RESPONSE"
+
+    - NEW_TOKEN=$(echo "$RESPONSE" | jq -r '.token // empty')
+
+    - |
+      if [ -z "$NEW_TOKEN" ]; then
+        echo "❌ Failed to create new token. Exiting."
+        exit 1
+      fi
+    - echo "✅ New token generated successfully."
+
+    - |
+      UPDATE_RESPONSE=$(curl --silent --request PUT \
+        --header "PRIVATE-TOKEN: $NEW_TOKEN" \
+        --header "Content-Type: application/json" \
+        --data @- "$CI_API_V4_URL/projects/$CI_PROJECT_ID/variables/API_TOKEN" <<EOF
+      {
+        "value": "$NEW_TOKEN",
+        "hidden": true,
+        "masked": true,
+        "protected": true
+      }
+      EOF
+      )
+    - echo "$UPDATE_RESPONSE"
+    - echo "✅ CI variable updated successfully."

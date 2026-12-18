@@ -1,0 +1,10 @@
+.DS_Store
+
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+# install location of micropython stubs
+typings

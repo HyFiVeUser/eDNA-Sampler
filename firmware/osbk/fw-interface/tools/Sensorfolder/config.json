@@ -1,0 +1,35 @@
+{
+    "mainMcu": {
+        "datanodeAddress": "",
+        "wifiSsid": "",
+        "wifiPassword": "",
+        "itemUuid": "",
+        "itemToken": "",
+        "bluetoothName": "",
+        "poweroffThresholdMs": 2000,
+        "poweroffEnable": false,
+        "measurementStart": -1,
+        "measurementStop": -1
+    },
+    "interfaceMcu": {
+        "sensorInterfaces": [
+            "interface ('i2c', 'spi', 'uart', 'onewire', 'adc')"
+        ],
+        "sensorVoltage": 3.3,
+        "sampleIntervalMs": 2000,
+        "sensorPrepMs": 0,
+        "pythonFileNames": [
+            "sensor_lib.py"
+        ],
+        "parameters": [
+            {
+                "id": "01",
+                "uuid": "",
+                "name": "parameter name (e.g. Temperature)",
+                "unit": "parameter unit as text (e.g. °C)",
+                "type": "parameter type (e.g. temperature)",
+                "icon": "temperature-three-quarters"
+            }
+        ]
+    }
+}
