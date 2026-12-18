@@ -41,12 +41,15 @@ round trays (`br_tray_battery`), held by three battery retainers (`br_retainer_b
 
 - With approx. 145 Wh the pack is above the 100 Wh limit for Li-ion batteries in air travel:
   check the airline/shipping rules before taking the sampler on a plane or sending it.
-- Charge only with a charger for 4S Li-ion (16.8 V).
+- **Connector:** we used the same connector as on the battery of the HyFiVe system. This is not fixed:
+  any connector suitable for the current can be used, as long as pack and electronics match.
+- **Charging:** the pack is **not charged inside the sampler**. Take it out of the housing and charge it
+  outside, only with a charger for 4S Li-ion (16.8 V).
 
 ## Open points (TODO)
 
 - [ ] Does the pack have a BMS / protection circuit (over-discharge, over-current, balancing)? Which one?
-- [ ] Connector type and wire gauge of the pack
-- [ ] Charger used, and is the pack charged inside or outside the housing?
+- [ ] Wire gauge of the pack leads
+- [ ] Charger model used
 - [ ] Name of the specialist company (optional)
 - [ ] Measured runtime: how many samples / litres per charge?
