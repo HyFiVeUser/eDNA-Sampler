@@ -44,7 +44,7 @@ Print settings: **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no in
 | `Blu-Sub_M10_Rotary_On-Off_Switch_Alum` | M10 rotary on/off switch | TODO (Blue Robotics?) | 1 |
 | `25d-metal-gearmotor-34-47` | 25D metal gearmotor 34:1 without encoder (firmware does not read an encoder) | Pololu | 1 |
 | `100_series_pump_head_only` | 100-series peristaltic pump head | Williamson | 1 |
-| `battery_pack` (`battery_pack_12x`) | 12-cell battery pack – cell type? | TODO | 1 |
+| `battery_pack` (`battery_pack_12x`) | Li-ion pack 4S3P, 12× Samsung INR18650-35E, 14.4 V nominal, approx. 10 Ah – see [electronics/battery.md](electronics/battery.md) | cells: NKON; pack assembled by a specialist company | 1 |
 | `X_ring_compressed` | shaft X-ring | – | 1 |
 
 > Vendor models are not exported as separate files from the assembly. **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv).
@@ -56,20 +56,21 @@ Print settings: **nylon, powder-bed fusion (SLS/MJF), printed fully solid (no in
 | Mainboard | OSBK **m2** | v2.0 | [gitlab.awi.de/osbk](https://gitlab.awi.de/osbk) – AWI / Helmholtz Innovation Platform SOOP, CERN-OHL-P-2.0 |
 | Interface module | OSBK **i2** | v2.0 | same |
 | Motor driver | Hailege breakout board with TI **DRV8871** H-bridge | – | purchased |
+| Battery | Li-ion pack 4S3P (12× Samsung INR18650-35E), 14.4 V nominal | – | [electronics/battery.md](electronics/battery.md) |
 
 Replaces in SASe: Teensy 3.5, custom SASeBoard15 PCB, IRLB8721 MOSFETs. TODO: are OLED display, IR remote and reed switch still used? Is the firmware new (link / folder)?
 
 ## Design decisions
 
 - **Single pump, manual preservation.** SASe pumps preservative (DNAGard) into the filter with a second pump. The Blue Robotics version has only one pump head; the filter is preserved by hand after retrieval, because of concerns about contamination/purity when the preservative system is integrated.
-- **One pump instead of two.** SASe V2 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. The Blue Robotics version goes back to one pump with a larger 12-cell battery pack.
+- **One pump instead of two.** SASe V2 had two 34:1 pumps for parallel double samples, but the 8× AA batteries lasted only 1–2 double samples. The Blue Robotics version goes back to one pump with a larger 12-cell Li-ion pack (4S3P, Samsung INR18650-35E, see [electronics/battery.md](electronics/battery.md)).
 - **Off-the-shelf enclosure** (Blue Robotics) instead of a glued PVC/SLA housing. TODO: one sentence on why (depth rating, reusability, no epoxy?).
 
 ## Open questions
 
 See [TODO.md](../../TODO.md). Blue Robotics-specific:
 - Filter mount (Sterivex holder, tubing, check valves) is not designed yet.
-- Battery chemistry and voltage of the 12-cell pack.
+- Battery pack: BMS, connector, charger (see [electronics/battery.md](electronics/battery.md)).
 - Depth rating tested?
 
 ## Build notes

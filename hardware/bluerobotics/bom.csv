@@ -15,6 +15,6 @@ On/off switch,M10 rotary on/off switch (Blu-Sub),1,TODO,Aluminium,same,,
 Mainboard,OSBK m2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,CERN-OHL-P-2.0
 Interface module,OSBK i2 v2.0,1,AWI (gitlab.awi.de/osbk),Other,same,,
 Motor driver,Hailege DRV8871 motor driver board,1,TODO,Other,one instead of two,,
-Battery pack,12-cell pack – chemistry/voltage TODO,1,TODO,Other,new (was 8x AA),,
+Battery pack,"Li-ion pack 4S3P (14.4 V nominal, approx. 10 Ah) from 12x Samsung INR18650-35E",1,"Cells: NKON (nkon.nl); pack assembled by a specialist company",Li-ion,new (was 8x AA),,see electronics/battery.md; BMS TODO
 Filter,TODO – filter mount not designed yet,,,,,,
 TODO,"Screws, penetrators/vent plug, tubing, connectors",,,,,,
