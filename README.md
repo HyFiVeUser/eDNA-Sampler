@@ -39,7 +39,7 @@ A full side-by-side comparison is in **[docs/comparison.md](docs/comparison.md)*
 ## Quick start
 
 1. Pick a version (table above) and open its folder, e.g. [`hardware/bluerobotics/`](hardware/bluerobotics/).
-2. Order the parts from the version's `bom.csv`.
+2. Order the parts from the version's `bom.csv`. Shops and suppliers named there are only examples: buy standard parts (screws, O-/X-rings, tubing, connectors, batteries) locally or from a national supplier.
 3. Print / cut the parts:
    - 3D prints: `print/stl/` (print settings in the version's README)
    - Editable CAD: `cad/step/` (neutral STEP), native files in `cad/native/`

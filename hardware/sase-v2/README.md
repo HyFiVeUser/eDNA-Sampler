@@ -66,7 +66,7 @@ Download links to the vendor models of pump head, motor and switch: [`cad/vendor
 
 Screws, nuts, magnets, tubing, connectors and the optional drain bag are listed in [`bom.csv`](bom.csv).
 
-Full part list: [`bom.csv`](bom.csv).
+Full part list: [`bom.csv`](bom.csv). Shops and suppliers named there are only examples: buy standard parts (screws, O-/X-rings, tubing, connectors, batteries) locally or from a national supplier.
 
 ## Electronics
 

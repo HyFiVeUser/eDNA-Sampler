@@ -49,7 +49,7 @@ Screws: mainly 5× M3 × 8 mm socket head cap screws and 16× sheet metal screws
 | `battery_pack` (`battery_pack_12x`) | Li-ion pack 4S3P, 12× Samsung INR18650-35E, 14.4 V nominal, approx. 10 Ah – see [electronics/battery.md](electronics/battery.md) | cells: NKON; pack assembled by a specialist company | 1 |
 | `X_ring_compressed` | shaft X-ring | – | 1 |
 
-> Download links to the vendor models of pump head, motor and switch: [`cad/vendor_parts/`](cad/vendor_parts/). **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv).
+> Download links to the vendor models of pump head, motor and switch: [`cad/vendor_parts/`](cad/vendor_parts/). **Fallback:** the original Blue Robotics models of tube, flange, blank end cap and clamp are in [`cad/bluerobotics_original/`](cad/bluerobotics_original/), in case these parts should not be bought from Blue Robotics. Full part list: [`bom.csv`](bom.csv). Shops and suppliers named there are only examples: buy standard parts (screws, O-/X-rings, tubing, connectors, batteries) locally or from a national supplier.
 
 ## Electronics
 
