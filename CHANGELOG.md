@@ -4,7 +4,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The repository 
 versions below 1.0 are alpha/prototype states. The sections after the release entry describe each part (`sase-v2`, `bluerobotics`, firmware, docs, upstream) in detail.
 
 ## [0.1.0] – 2026-12-18 – first public alpha
-First public release, archived on Zenodo. Contains everything listed in the sections below.
+First public release, archived on Zenodo: doi:[10.5281/zenodo.25395909](https://doi.org/10.5281/zenodo.25395909). Contains everything listed in the sections below.
 ### Status
 - Both hardware versions are prototypes. No depth tests yet: the last SASe V2 prototype leaked, the Blue Robotics version is not fully assembled. So far only sampling from a bucket.
 ### Known open work (see [TODO.md](TODO.md))
